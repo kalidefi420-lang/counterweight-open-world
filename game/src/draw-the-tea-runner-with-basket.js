@@ -15,7 +15,7 @@ export function runnerBBox(x, feetY, height) {
 export function drawRunner(ctx, x, feetY, height, opts = {}) {
   const { face = 1, pose = "brace", walk = 0, tag = true, ghost = false } = opts;
   const u = height / 175;
-  shadow(ctx, x + 6 * u, feetY + 4 * u, 66 * u, 13 * u);
+  shadow(ctx, x + 6 * u, feetY + 4 * u, 82 * u, 16 * u);
   ctx.save();
   if (ghost) ctx.globalAlpha = 0.66;
   ctx.translate(x, feetY);

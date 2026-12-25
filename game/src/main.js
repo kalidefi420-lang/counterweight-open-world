@@ -211,21 +211,21 @@ function baseWorld(view, opts = {}) {
 // destination station mark: gold landing ring + tall flag
 function destinationMark(x, y, rx, poleX) {
   ctx.save();
-  ctx.strokeStyle = "rgba(255,246,224,0.9)"; ctx.lineWidth = 13;
-  ctx.beginPath(); ctx.ellipse(x, y, rx, 27, 0, 0, 7); ctx.stroke();
-  ctx.strokeStyle = "#e8a83a"; ctx.lineWidth = 8;
-  ctx.beginPath(); ctx.ellipse(x, y, rx, 27, 0, 0, 7); ctx.stroke();
-  ctx.strokeStyle = "#5f4128"; ctx.lineWidth = 9; ctx.lineCap = "round";
+  ctx.strokeStyle = "rgba(255,246,224,0.92)"; ctx.lineWidth = 14.5;
+  ctx.beginPath(); ctx.ellipse(x, y, rx, 29, 0, 0, 7); ctx.stroke();
+  ctx.strokeStyle = "#e8a83a"; ctx.lineWidth = 9;
+  ctx.beginPath(); ctx.ellipse(x, y, rx, 29, 0, 0, 7); ctx.stroke();
+  ctx.strokeStyle = "#5f4128"; ctx.lineWidth = 11; ctx.lineCap = "round";
   ctx.beginPath(); ctx.moveTo(poleX, y + 8); ctx.lineTo(poleX, y - 212); ctx.stroke();
   ctx.fillStyle = "#c62f22";
   ctx.beginPath();
-  ctx.moveTo(poleX, y - 212); ctx.lineTo(poleX - 98, y - 184);
-  ctx.lineTo(poleX, y - 154); ctx.closePath(); ctx.fill();
-  ctx.strokeStyle = "#fff3d0"; ctx.lineWidth = 4; ctx.stroke();
+  ctx.moveTo(poleX, y - 213); ctx.lineTo(poleX - 112, y - 183);
+  ctx.lineTo(poleX, y - 151); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = "#fff3d0"; ctx.lineWidth = 5; ctx.stroke();
   ctx.fillStyle = "#fff3d0";
   ctx.beginPath();
-  ctx.moveTo(poleX, y - 192); ctx.lineTo(poleX - 60, y - 178);
-  ctx.lineTo(poleX, y - 164); ctx.closePath(); ctx.fill();
+  ctx.moveTo(poleX, y - 196); ctx.lineTo(poleX - 76, y - 179);
+  ctx.lineTo(poleX, y - 162); ctx.closePath(); ctx.fill();
   ctx.restore();
 }
 
@@ -236,10 +236,10 @@ function drawCover(view) {
   // gold target halo around the ghost machine itself: THIS
   // station is where the counter-cart drops to meet you
   ctx.save();
-  ctx.strokeStyle = "rgba(255,246,224,0.85)"; ctx.lineWidth = 12;
-  ctx.setLineDash([30, 18]); ctx.lineCap = "round";
+  ctx.strokeStyle = "rgba(255,246,224,0.88)"; ctx.lineWidth = 13;
+  ctx.setLineDash([32, 18]); ctx.lineCap = "round";
   ctx.beginPath(); ctx.ellipse(1035, 302, 196, 152, 0, 0, 7); ctx.stroke();
-  ctx.strokeStyle = "rgba(232,168,58,0.95)"; ctx.lineWidth = 7;
+  ctx.strokeStyle = "rgba(232,168,58,0.97)"; ctx.lineWidth = 8;
   ctx.beginPath(); ctx.ellipse(1035, 302, 196, 152, 0, 0, 7); ctx.stroke();
   ctx.restore();
   // cable attached pulley-to-pulley: hero cart -> ghost cart
@@ -249,15 +249,15 @@ function drawCover(view) {
   ctx.save();
   [574, 518, 462].forEach((cy, i) => {
     ctx.beginPath();
-    ctx.moveTo(262, cy); ctx.lineTo(300, cy - 34); ctx.lineTo(338, cy);
-    ctx.lineTo(338, cy - 20); ctx.lineTo(300, cy - 52); ctx.lineTo(262, cy - 20);
+    ctx.moveTo(254, cy + 2); ctx.lineTo(300, cy - 40); ctx.lineTo(346, cy + 2);
+    ctx.lineTo(346, cy - 22); ctx.lineTo(300, cy - 62); ctx.lineTo(254, cy - 22);
     ctx.closePath();
-    ctx.fillStyle = i === 2 ? "#e07b24" : "rgba(224,123,36,0.72)"; ctx.fill();
-    ctx.strokeStyle = "#fff6e0"; ctx.lineWidth = 5; ctx.lineJoin = "round"; ctx.stroke();
+    ctx.fillStyle = i === 2 ? "#e07b24" : "rgba(224,123,36,0.78)"; ctx.fill();
+    ctx.strokeStyle = "#fff6e0"; ctx.lineWidth = 7; ctx.lineJoin = "round"; ctx.stroke();
   });
   ctx.restore();
   // ghost counter-cart at the chosen station, price on the machine
-  drawCart(ctx, 1035, 350, 300, { loads: 3, tank: 72, brake: true, ghost: true,
+  drawCart(ctx, 1035, 350, 324, { loads: 3, tank: 72, brake: true, ghost: true,
            counter: true, cableY: 175, shadowY: 448 });
   drawPriceTag(ctx, 1035, 432, previewWinch(state).price, true);
   labelTag(ctx, 1035, 482, "Storm Terrace", "rgba(255,248,230,0.94)", "#33261a", 17);
@@ -282,7 +282,7 @@ function drawCover(view) {
   });
   ctx.restore();
   // cart lifted clear of its rail, dust below: rising, pictured
-  drawCart(ctx, 540, 588, 388, { loads: state.cart.loads, tank: state.cart.tank,
+  drawCart(ctx, 540, 588, 400, { loads: state.cart.loads, tank: state.cart.tank,
            brake: true, cableY: 356, shadowY: 674 });
   drawRunner(ctx, 596, 574, 234, { pose: "brace", face: 1 });
   drawClouds(ctx, state, view);
@@ -297,7 +297,7 @@ function drawYard(view) {
   // ghost counter-cart waiting up at Drying Loft, price attached
   destinationMark(828, 422, 152, 972);
   drawRouteBetween(ctx, state, { x: 630, y: 426 }, { x: 743, y: 196 });
-  drawCart(ctx, 828, 322, 245, { loads: 3, tank: 64, brake: true, ghost: true,
+  drawCart(ctx, 828, 322, 266, { loads: 3, tank: 64, brake: true, ghost: true,
            counter: true, cableY: 190, shadowY: 396 });
   drawPriceTag(ctx, 828, 402, previewWinch(state).price, true);
   // haul rope from the runner's hands up to the ghost pulley
@@ -315,7 +315,7 @@ function drawYard(view) {
   drawBeamScale(ctx, state, 928, 674, 0.82);
   drawRepairKit(ctx, 818, 696, 0.85);
   drawHoist(ctx, 712, 652, 1.05, Math.sin(state.time * 1.4) * 0.5);
-  drawCart(ctx, 505, 600, 360, { loads: state.cart.loads, tank: state.cart.tank,
+  drawCart(ctx, 505, 600, 372, { loads: state.cart.loads, tank: state.cart.tank,
            brake: true, cableY: 420, shadowY: 652 });
   drawRunner(ctx, 586, 586, 216, { pose: "haul", face: 1 });
   drawClouds(ctx, state, view);
@@ -334,11 +334,11 @@ function drawStorm(view) {
   // rival ghost cart racing on the parallel cable, pictured
   drawRivalCart(ctx, state, 880, 625, 260, 495);
   // counter-cart mid-drop toward the summit, price on it
-  drawCart(ctx, 985, 380, 310, { loads: 3, tank: 48, brake: false, ghost: true,
+  drawCart(ctx, 985, 380, 334, { loads: 3, tank: 48, brake: false, ghost: true,
            counter: true, cableY: 235, shadowY: 478 });
   drawPriceTag(ctx, 985, 445, previewWinch(state).price, true);
   labelTag(ctx, 705, 150, "Summit Tea House", "rgba(255,248,230,0.94)", "#33261a", 17);
-  drawCart(ctx, 430, 590, 360, { loads: state.cart.loads, tank: state.cart.tank,
+  drawCart(ctx, 430, 590, 372, { loads: state.cart.loads, tank: state.cart.tank,
            brake: true, cableY: 410, shadowY: 648 });
   drawRunner(ctx, 482, 576, 214, { pose: "brace", face: 1 });
   drawClouds(ctx, state, view);
@@ -361,7 +361,7 @@ function drawAtlas(view) {
   tint("rgba(246,170,140,0.02)");
   drawRouteBetween(ctx, state, { x: 636, y: 583 }, { x: 758, y: 372 });
   drawMapBoard(ctx, state, 742, 122, 468, 338);
-  drawCart(ctx, 515, 725, 350, { loads: state.cart.loads, tank: state.cart.tank,
+  drawCart(ctx, 515, 725, 362, { loads: state.cart.loads, tank: state.cart.tank,
            brake: true, cableY: 577, shadowY: 772 });
   // hero standing ON the cart deck, pointing at the board route
   drawRunner(ctx, 558, 712, 222, { pose: "point", face: 1, tag: false });
@@ -385,7 +385,7 @@ function drawFree(view) {
   const shedP = view.toScreen(STATIONS[4].x + 210, STATIONS[4].y + 60);
   drawChestStack(ctx, state, shedP.x, shedP.y, 0.85);
   drawHoist(ctx, shedP.x - 190, shedP.y, 0.9, Math.sin(state.time * 1.4) * 0.5);
-  drawCart(ctx, ghostP.x, ghostP.y + 42, 270, { loads: 3, tank: 70, brake: true,
+  drawCart(ctx, ghostP.x, ghostP.y + 42, 297, { loads: 3, tank: 70, brake: true,
            ghost: true, counter: true, cableY: ghostP.y - 108, shadowY: ghostP.y + 96 });
   drawPriceTag(ctx, ghostP.x, ghostP.y + 92, previewWinch(state).price, true);
   const alt = pricedChoices(state)[1];
@@ -393,7 +393,7 @@ function drawFree(view) {
     const ap = view.toScreen(STATIONS[alt.station].x, STATIONS[alt.station].y);
     drawPriceTag(ctx, ap.x, ap.y - 118, alt.price, false);
   }
-  drawCart(ctx, cartP.x, cartP.y + 60, 320, { loads: state.cart.loads,
+  drawCart(ctx, cartP.x, cartP.y + 60, 330, { loads: state.cart.loads,
            tank: state.cart.tank, brake: state.cart.brake,
            cableY: cartP.y - 88, shadowY: cartP.y + 118 });
   const runP = view.toScreen(state.runner.x, state.runner.y);

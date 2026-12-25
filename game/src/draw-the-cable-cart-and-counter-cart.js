@@ -20,7 +20,7 @@ export function drawChest(ctx, x, y, w, h, tone = 0, ghost = false) {
   const woods = ghost ? ["#e3c491", "#d4af76", "#eed3a4"] : ["#c98a3e", "#a8743c", "#e0aa58"];
   ctx.fillStyle = woods[tone % 3];
   ctx.fillRect(x, y, w, h);
-  ctx.strokeStyle = ghost ? "#2e4266" : "#4e3520"; ctx.lineWidth = 4.5;
+  ctx.strokeStyle = ghost ? "#2e4266" : "#4e3520"; ctx.lineWidth = 6;
   ctx.strokeRect(x, y, w, h);
   ctx.fillStyle = ghost ? "#b8a888" : "#6e4a2a";
   ctx.fillRect(x, y + h * 0.42, w, 7);
@@ -47,15 +47,25 @@ export function drawCart(ctx, x, deckY, width, opts = {}) {
   const { loads = 3, tank = 70, brake = true, ghost = false,
           cableY = null, shadowY = null, counter = false } = opts;
   const u = width / 340;
-  if (shadowY != null) shadow(ctx, x + 10 * u, shadowY, width * 0.46, 17 * u);
+  if (shadowY != null) {
+    // strong contact shadow: dark core under the machine so
+    // cart and counter-cart sit ON their terrace at shrink
+    ctx.save();
+    ctx.fillStyle = "rgba(10,24,14,0.18)";
+    ctx.beginPath();
+    ctx.ellipse(x + 8 * u, shadowY, width * 0.50, 19 * u, 0, 0, 7);
+    ctx.fill();
+    ctx.restore();
+    shadow(ctx, x + 10 * u, shadowY, width * 0.46, 17 * u);
+  }
   if (ghost) {
     // Station platform BEHIND/under the ghost machine: one
     // stone slab with a cream lip and three large blocks, so
     // the counter-cart sits at a real place. No panel fill.
     const py = deckY + 56 * u;
     ctx.save();
-    ctx.fillStyle = "rgba(20,34,24,0.40)";
-    ctx.beginPath(); ctx.ellipse(x, py + 40 * u, width * 0.55, 13 * u, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = "rgba(16,30,20,0.42)";
+    ctx.beginPath(); ctx.ellipse(x, py + 40 * u, width * 0.62, 17 * u, 0, 0, 7); ctx.fill();
     ctx.fillStyle = "#7d6f5a";
     ctx.beginPath();
     ctx.moveTo(x - width * 0.53, py + 36 * u);
@@ -83,16 +93,18 @@ export function drawCart(ctx, x, deckY, width, opts = {}) {
   // hanger arms up to the cable + pulley wheels riding it
   if (cableY != null) {
     const top = (cableY - deckY) / u;
-    ctx.strokeStyle = bodyDark; ctx.lineWidth = 11; ctx.lineCap = "round";
+    ctx.strokeStyle = bodyDark; ctx.lineWidth = 14; ctx.lineCap = "round";
     line(ctx, -118, -18, -118, top + 14);
     line(ctx, 118, -18, 118, top + 14);
-    ctx.lineWidth = 8;
+    ctx.lineWidth = 10;
     line(ctx, -118, top + 14, 118, top + 14);
     [-118, 118].forEach((hx) => {
       ctx.fillStyle = ghost ? "#2e4266" : "#3c3f45";
-      ctx.beginPath(); ctx.arc(hx, top + 6, 14, 0, 7); ctx.fill();
+      ctx.beginPath(); ctx.arc(hx, top + 6, 17, 0, 7); ctx.fill();
+      ctx.strokeStyle = "#fff6e0"; ctx.lineWidth = 3.5;
+      ctx.beginPath(); ctx.arc(hx, top + 6, 17, 0, 7); ctx.stroke();
       ctx.fillStyle = ghost ? "#dfe9f5" : "#c8b280";
-      ctx.beginPath(); ctx.arc(hx, top + 6, 5, 0, 7); ctx.fill();
+      ctx.beginPath(); ctx.arc(hx, top + 6, 6.5, 0, 7); ctx.fill();
     });
   }
   // deck frame + side rails
@@ -100,6 +112,9 @@ export function drawCart(ctx, x, deckY, width, opts = {}) {
   ctx.fillRect(-170, -16, 340, 20);
   ctx.fillStyle = ghost ? "#a68f68" : bodyDark;
   ctx.fillRect(-170, 4, 340, 12);
+  // dark silhouette edge around the whole deck
+  ctx.strokeStyle = bodyDark; ctx.lineWidth = 5.5; ctx.lineJoin = "round";
+  ctx.strokeRect(-170, -16, 340, 32);
   ctx.strokeStyle = ghost ? "rgba(34,56,94,0.9)" : "rgba(30,20,12,0.9)"; ctx.lineWidth = 4;
   for (let px = -128; px <= 128; px += 64) line(ctx, px, -16, px, 16);
   ctx.strokeStyle = ghost ? "#ffffff" : "rgba(255,230,190,0.85)"; ctx.lineWidth = 3.4;
@@ -110,14 +125,14 @@ export function drawCart(ctx, x, deckY, width, opts = {}) {
   // wheels under the deck, touching their rail line
   [-112, 112].forEach((wx) => {
     ctx.fillStyle = ghost ? "#46608c" : "#3c3f45";
-    ctx.beginPath(); ctx.arc(wx, 30, 21, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.arc(wx, 30, 24, 0, 7); ctx.fill();
     ctx.fillStyle = ghost ? "#dfe9f5" : "#8a8f98";
-    ctx.beginPath(); ctx.arc(wx, 30, 8, 0, 7); ctx.fill();
-    ctx.strokeStyle = ghost ? "#dfe9f5" : "#5a5e66"; ctx.lineWidth = 4;
-    line(ctx, wx - 15, 30, wx + 15, 30);
-    line(ctx, wx, 15, wx, 45);
+    ctx.beginPath(); ctx.arc(wx, 30, 9, 0, 7); ctx.fill();
+    ctx.strokeStyle = ghost ? "#dfe9f5" : "#5a5e66"; ctx.lineWidth = 4.5;
+    line(ctx, wx - 17, 30, wx + 17, 30);
+    line(ctx, wx, 13, wx, 47);
   });
-  ctx.strokeStyle = ghost ? "rgba(34,56,94,0.9)" : "rgba(60,44,30,0.85)"; ctx.lineWidth = 6;
+  ctx.strokeStyle = ghost ? "rgba(34,56,94,0.9)" : "rgba(60,44,30,0.85)"; ctx.lineWidth = 9;
   line(ctx, -168, 52, 168, 52);
   // tea chests stacked by real load count (max pictured 6)
   const pictured = Math.max(0, Math.min(6, loads));
@@ -140,7 +155,7 @@ export function drawCart(ctx, x, deckY, width, opts = {}) {
   ctx.beginPath();
   ctx.roundRect(tx + 6, ty + th * (1 - level) + 4, tw - 12, th * level - 10, 8);
   ctx.fill();
-  ctx.strokeStyle = ghost ? "#2e4266" : "#1e4a5e"; ctx.lineWidth = 4;
+  ctx.strokeStyle = ghost ? "#2e4266" : "#1e4a5e"; ctx.lineWidth = 6;
   ctx.beginPath(); ctx.roundRect(tx, ty, tw, th, 12); ctx.stroke();
   [0.25, 0.5, 0.75].forEach((f) => {
     ctx.strokeStyle = "rgba(255,248,230,0.85)"; ctx.lineWidth = 3.4;
@@ -155,13 +170,13 @@ export function drawCart(ctx, x, deckY, width, opts = {}) {
   const bx = 150, by = -96;
   ctx.strokeStyle = bodyDark; ctx.lineWidth = 9;
   line(ctx, bx, -16, bx, by + 10);
-  ctx.strokeStyle = brake ? "#c62f22" : "#8a8f98"; ctx.lineWidth = 8;
-  ctx.beginPath(); ctx.arc(bx, by, 27, 0, 7); ctx.stroke();
-  ctx.lineWidth = 6;
+  ctx.strokeStyle = brake ? "#c62f22" : "#8a8f98"; ctx.lineWidth = 9.5;
+  ctx.beginPath(); ctx.arc(bx, by, 29, 0, 7); ctx.stroke();
+  ctx.lineWidth = 6.5;
   for (let i = 0; i < 3; i++) {
     const a = i * Math.PI / 3 + (brake ? 0.4 : 1.1);
-    line(ctx, bx - Math.cos(a) * 25, by - Math.sin(a) * 25,
-              bx + Math.cos(a) * 25, by + Math.sin(a) * 25);
+    line(ctx, bx - Math.cos(a) * 27, by - Math.sin(a) * 27,
+              bx + Math.cos(a) * 27, by + Math.sin(a) * 27);
   }
   ctx.fillStyle = ghost ? "#2e4266" : "#3c3f45";
   ctx.beginPath(); ctx.arc(bx, by, 7, 0, 7); ctx.fill();
@@ -173,8 +188,8 @@ export function drawCart(ctx, x, deckY, width, opts = {}) {
     // Thick dashed navy outline TRACING the silhouette:
     // chest stack, tank and deck as one machine outline,
     // open sky/terrace visible around and above it.
-    ctx.strokeStyle = "rgba(34,56,94,0.95)"; ctx.lineWidth = 7.5;
-    ctx.setLineDash([22, 14]); ctx.lineCap = "round"; ctx.lineJoin = "round";
+    ctx.strokeStyle = "rgba(34,56,94,0.97)"; ctx.lineWidth = 9.5;
+    ctx.setLineDash([24, 14]); ctx.lineCap = "round"; ctx.lineJoin = "round";
     const chestTop = pictured > 3 ? -138 : -84;
     ctx.beginPath();
     ctx.moveTo(-172, 56);
@@ -196,23 +211,23 @@ export function drawCart(ctx, x, deckY, width, opts = {}) {
     // under navy: this machine drops to its station ring as
     // yours rises — causality readable masked at 256px
     ctx.lineCap = "round";
-    ctx.strokeStyle = "rgba(255,246,224,0.85)"; ctx.lineWidth = 21;
-    line(ctx, -208, -176, -208, -64);
-    ctx.strokeStyle = "rgba(34,56,94,0.88)"; ctx.lineWidth = 13;
-    line(ctx, -208, -176, -208, -64);
-    ctx.fillStyle = "rgba(255,246,224,0.9)";
+    ctx.strokeStyle = "rgba(255,246,224,0.90)"; ctx.lineWidth = 26;
+    line(ctx, -208, -184, -208, -72);
+    ctx.strokeStyle = "rgba(34,56,94,0.92)"; ctx.lineWidth = 16;
+    line(ctx, -208, -184, -208, -72);
+    ctx.fillStyle = "rgba(255,246,224,0.92)";
     ctx.beginPath();
-    ctx.moveTo(-208, -26); ctx.lineTo(-238, -74); ctx.lineTo(-178, -74);
+    ctx.moveTo(-208, -20); ctx.lineTo(-243, -82); ctx.lineTo(-173, -82);
     ctx.closePath(); ctx.fill();
-    ctx.fillStyle = "rgba(34,56,94,0.92)";
+    ctx.fillStyle = "rgba(34,56,94,0.95)";
     ctx.beginPath();
-    ctx.moveTo(-208, -36); ctx.lineTo(-230, -72); ctx.lineTo(-186, -72);
+    ctx.moveTo(-208, -30); ctx.lineTo(-235, -79); ctx.lineTo(-181, -79);
     ctx.closePath(); ctx.fill();
     // ghost copies above: where it was a breath ago (falling)
-    ctx.strokeStyle = "rgba(34,56,94,0.40)"; ctx.lineWidth = 9;
-    line(ctx, -208, -226, -208, -196);
-    ctx.strokeStyle = "rgba(34,56,94,0.20)";
-    line(ctx, -208, -262, -208, -240);
+    ctx.strokeStyle = "rgba(34,56,94,0.45)"; ctx.lineWidth = 11;
+    line(ctx, -208, -234, -208, -204);
+    ctx.strokeStyle = "rgba(34,56,94,0.22)";
+    line(ctx, -208, -284, -208, -258);
   }
   ctx.restore();
 }

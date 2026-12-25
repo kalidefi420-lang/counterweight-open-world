@@ -39,9 +39,9 @@ export function ghostReport(state) {
 // moves. Arrowhead at the platform, halo ring at the target.
 export function drawDropLine(ctx, ghostX, ghostDeckY, platformY) {
   ctx.save();
-  ctx.strokeStyle = "rgba(46,66,102,0.85)";
-  ctx.lineWidth = 4.5;
-  ctx.setLineDash([12, 9]);
+  ctx.strokeStyle = "rgba(46,66,102,0.90)";
+  ctx.lineWidth = 8;
+  ctx.setLineDash([14, 10]);
   ctx.lineCap = "round";
   ctx.beginPath();
   ctx.moveTo(ghostX, ghostDeckY + 46);
@@ -51,13 +51,18 @@ export function drawDropLine(ctx, ghostX, ghostDeckY, platformY) {
   ctx.fillStyle = "#2e4266";
   ctx.beginPath();
   ctx.moveTo(ghostX, platformY);
-  ctx.lineTo(ghostX - 13, platformY - 22);
-  ctx.lineTo(ghostX + 13, platformY - 22);
+  ctx.lineTo(ghostX - 21, platformY - 36);
+  ctx.lineTo(ghostX + 21, platformY - 36);
   ctx.closePath(); ctx.fill();
-  ctx.strokeStyle = "rgba(246,198,92,0.9)";
-  ctx.lineWidth = 4;
+  ctx.strokeStyle = "rgba(255,246,224,0.9)";
+  ctx.lineWidth = 13;
   ctx.beginPath();
-  ctx.ellipse(ghostX, platformY + 4, 86, 17, 0, 0, 7);
+  ctx.ellipse(ghostX, platformY + 4, 118, 25, 0, 0, 7);
+  ctx.stroke();
+  ctx.strokeStyle = "rgba(246,198,92,0.95)";
+  ctx.lineWidth = 8;
+  ctx.beginPath();
+  ctx.ellipse(ghostX, platformY + 4, 118, 25, 0, 0, 7);
   ctx.stroke();
   ctx.restore();
 }

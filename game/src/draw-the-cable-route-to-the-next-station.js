@@ -51,12 +51,15 @@ export function drawRouteBetween(ctx, state, a, b) {
   ctx.strokeStyle = "rgba(240,178,92,0.40)";   // soft route glow
   ctx.lineWidth = 34;
   sagCurve(ctx, a, b, sag);
+  ctx.strokeStyle = "rgba(255,246,224,0.90)";  // pale casing
+  ctx.lineWidth = 19;
+  sagCurve(ctx, a, b, sag);
   ctx.strokeStyle = "#241a10";                  // the cable itself
-  ctx.lineWidth = 10;
+  ctx.lineWidth = 13;
   sagCurve(ctx, a, b, sag);
   ctx.strokeStyle = "#fff6e0";                  // cream dashes
-  ctx.lineWidth = 5;
-  ctx.setLineDash([20, 15]);
+  ctx.lineWidth = 6.5;
+  ctx.setLineDash([22, 16]);
   sagCurve(ctx, a, b, sag);
   ctx.setLineDash([]);
   // big painted chevrons marching up-cable toward the ghost:
@@ -68,22 +71,22 @@ export function drawRouteBetween(ctx, state, a, b) {
     const x = a.x + (b.x - a.x) * t;
     const y = a.y + (b.y - a.y) * t + Math.sin(t * Math.PI) * sag * 0.92;
     ctx.save();
-    ctx.translate(x, y - 34);
+    ctx.translate(x, y - 38);
     ctx.scale(dir, 1); ctx.rotate(slope);
     ctx.beginPath();
-    ctx.moveTo(-20, -21); ctx.lineTo(24, 0); ctx.lineTo(-20, 21); ctx.lineTo(-5, 0);
+    ctx.moveTo(-26, -27); ctx.lineTo(31, 0); ctx.lineTo(-26, 27); ctx.lineTo(-7, 0);
     ctx.closePath();
     ctx.fillStyle = "#e07b24"; ctx.fill();
-    ctx.strokeStyle = "#fff6e0"; ctx.lineWidth = 5; ctx.lineJoin = "round"; ctx.stroke();
+    ctx.strokeStyle = "#fff6e0"; ctx.lineWidth = 6; ctx.lineJoin = "round"; ctx.stroke();
     ctx.restore();
   }
   // pulley rings at both anchors: cable visibly ATTACHED to
   // hero cart pulley and ghost cart pulley, not floating
   [a, b].forEach((p) => {
-    ctx.beginPath(); ctx.arc(p.x, p.y, 17, 0, 7);
+    ctx.beginPath(); ctx.arc(p.x, p.y, 20, 0, 7);
     ctx.fillStyle = "#3c3f45"; ctx.fill();
-    ctx.strokeStyle = "#fff6e0"; ctx.lineWidth = 5; ctx.stroke();
-    ctx.beginPath(); ctx.arc(p.x, p.y, 6, 0, 7);
+    ctx.strokeStyle = "#fff6e0"; ctx.lineWidth = 5.5; ctx.stroke();
+    ctx.beginPath(); ctx.arc(p.x, p.y, 7, 0, 7);
     ctx.fillStyle = "#f6c65c"; ctx.fill();
   });
   ctx.restore();
