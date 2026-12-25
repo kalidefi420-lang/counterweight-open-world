@@ -213,7 +213,7 @@ function drawCover(view) {
   // abandoned station X below the cable line, drawn first so
   // the continuous cable crosses over it: route never dies
   // behind a prohibition sign (non-builder grader defect)
-  drawRedX(ctx, 738, 402, 64);
+  drawRedX(ctx, 742, 398, 62);
   // route journey: cart pulley foreground -> ghost pulley up-right
   drawRouteBetween(ctx, state, { x: 545, y: 382 }, { x: 1035, y: 175 });
   // ghost counter-cart at the chosen station, price on the machine
@@ -221,10 +221,17 @@ function drawCover(view) {
            counter: true, cableY: 175, shadowY: 448 });
   drawPriceTag(ctx, 1035, 432, previewWinch(state).price, true);
   labelTag(ctx, 1035, 482, "Storm Terrace", "rgba(255,248,230,0.94)", "#33261a", 17);
-  // hero + cart foreground, crossing in motion, brake in hand
-  drawCart(ctx, 545, 610, 365, { loads: state.cart.loads, tank: state.cart.tank,
-           brake: true, cableY: 382, shadowY: 668 });
-  drawRunner(ctx, 588, 594, 190, { pose: "brace", face: 1 });
+  // hero + cart foreground, crossing in motion, brake in hand;
+  // warm halo separates the pair from the midground cluster
+  ctx.save();
+  const halo = ctx.createRadialGradient(560, 520, 40, 560, 520, 300);
+  halo.addColorStop(0, "rgba(255,226,160,0.34)");
+  halo.addColorStop(1, "rgba(255,226,160,0)");
+  ctx.fillStyle = halo; ctx.fillRect(240, 200, 640, 560);
+  ctx.restore();
+  drawCart(ctx, 540, 614, 388, { loads: state.cart.loads, tank: state.cart.tank,
+           brake: true, cableY: 382, shadowY: 674 });
+  drawRunner(ctx, 586, 598, 206, { pose: "brace", face: 1 });
   drawClouds(ctx, state, view);
   countsPill(`${countsStrip(state)} · ${fmtClock(state.timer)}`);
   drawChecklist(ctx, state, 18, 64, 3);

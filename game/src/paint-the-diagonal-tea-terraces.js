@@ -308,7 +308,7 @@ function drawFields(ctx, view) {
         const hl = 30 + hr2() * 34;
         const p1 = view.toScreen(hx, hy), p2 = view.toScreen(hx + hl, hy - hl * 0.29);
         ctx.strokeStyle = j % 3 === 0
-          ? "rgba(228,248,182,0.82)" : "rgba(8,34,20,0.85)";
+          ? "rgba(228,248,182,0.62)" : "rgba(8,34,20,0.66)";
         ctx.lineWidth = 4.6 * view.scale + 1.8;
         ctx.beginPath(); ctx.moveTo(p1.x, p1.y);
         ctx.quadraticCurveTo((p1.x + p2.x) / 2, (p1.y + p2.y) / 2 - 5 * view.scale, p2.x, p2.y);
@@ -418,7 +418,7 @@ function drawLandMasses(ctx, view) {
   // tufts, stones and bushlets clustered by noise, so no field
   // corner sits empty and flat
   const gd = rng(11223);
-  for (let i = 0; i < 300; i++) {
+  for (let i = 0; i < 185; i++) {
     const x = -40 + gd() * 1700;
     const y = horizonY(x) + 90 + gd() * 760;
     if (y > 1000) continue;
@@ -453,7 +453,7 @@ function drawLandMasses(ctx, view) {
                    [380, 760], [180, 830], [-60, 800], [-140, 680]]);
   ctx.fill();
   const fr = rng(5150);
-  for (let i = 0; i < 74; i++) {
+  for (let i = 0; i < 50; i++) {
     const x = -50 + fr() * 460, y = 505 + fr() * 300, s = 20 + fr() * 40;
     ell(ctx, view, x, y, s, s * 0.72, 0,
         ["#24543a", "#2e6e4e", "#35705e", "#1e4d33"][i % 4], 1, true);
@@ -791,7 +791,7 @@ function drawForeground(ctx, state) {
       ctx.beginPath(); ctx.ellipse(x, y, s, s * 0.6, -0.3, 0, 7); ctx.fill();
     });
   const fg = rng(4242);
-  for (let i = 0; i < 46; i++) {
+  for (let i = 0; i < 30; i++) {
     const x = -10 + fg() * 215, y = 262 + fg() * 190, s = 13 + fg() * 22;
     ctx.fillStyle = ["#173d26", "#24543a", "#2e6e4e", "#35705e"][Math.floor(fg() * 4)];
     ctx.beginPath(); ctx.ellipse(x, y, s, s * 0.66, fg() * 0.6 - 0.3, 0, 7); ctx.fill();

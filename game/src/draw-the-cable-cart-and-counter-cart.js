@@ -75,6 +75,7 @@ export function drawCart(ctx, x, deckY, width, opts = {}) {
     ctx.restore();
   }
   ctx.save();
+  if (ghost) ctx.globalAlpha = 0.60; // next-state preview, subordinate
   ctx.translate(x, deckY);
   ctx.scale(u, u);
   const body = ghost ? "#c9b18a" : "#7a4a28";

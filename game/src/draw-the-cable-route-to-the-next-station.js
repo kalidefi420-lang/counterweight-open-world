@@ -69,9 +69,9 @@ export function drawRouteBetween(ctx, state, a, b) {
     ctx.translate(x, y - 24);
     ctx.scale(dir, 1);
     ctx.beginPath();
-    ctx.moveTo(-15, -17); ctx.lineTo(17, 0); ctx.lineTo(-15, 17); ctx.lineTo(-4, 0);
+    ctx.moveTo(-12, -13); ctx.lineTo(14, 0); ctx.lineTo(-12, 13); ctx.lineTo(-3, 0);
     ctx.closePath();
-    ctx.fillStyle = "#c62f22"; ctx.fill();
+    ctx.fillStyle = "#d98a3a"; ctx.fill();
     ctx.strokeStyle = "#fff6e0"; ctx.lineWidth = 3.4; ctx.stroke();
     ctx.restore();
   }
