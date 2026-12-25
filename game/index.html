@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COUNTERWEIGHT — 12 tea terraces, 36 loads, 1 cable</title>
+<style>
+  body { margin: 0; background: #2e4630; color: #fff3d0;
+         font-family: Arial, Helvetica, sans-serif; text-align: center; }
+  h1 { font-size: 22px; margin: 14px 0 4px; letter-spacing: 0.04em; }
+  p.sub { margin: 0 0 10px; font-size: 15px; color: #e8dcc0; }
+  canvas { width: min(1280px, 98vw); height: auto; display: block; margin: 0 auto;
+           border: 4px solid #4a3826; border-radius: 10px; background: #f3dfba; }
+  p.keys { font-size: 14px; line-height: 1.7; margin: 10px auto 18px; max-width: 1100px; }
+  b { color: #f6c65c; }
+</style>
+</head>
+<body>
+<h1>COUNTERWEIGHT — 12 tea terraces, 36 loads, 1 cable</h1>
+<p class="sub">Winching your cart up one terrace drops the loaded counter-cart toward the station you must reach next.</p>
+<canvas id="game" width="1280" height="800"></canvas>
+<p class="keys">
+  <b>WASD / arrows</b> walk the tea runner · <b>E</b> mount cart / trolley / boat ·
+  <b>click a station or TAB</b> choose where the ghost counter-cart re-rigs (swaps cost water, abandoned station keeps the red X) ·
+  <b>SPACE</b> winch (priced in water + tea kilos) · <b>L</b> hoist a tea load at the Weigh Shed ·
+  <b>C</b> brake · <b>B</b> trim the water tank · <b>F</b> flag-steady · <b>R</b> repair cable · <b>M</b> overlook map board.
+  Reconnect all 12 stations and deliver 36 loads before the storm bell — the Tea Master ghost is racing you.
+</p>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
