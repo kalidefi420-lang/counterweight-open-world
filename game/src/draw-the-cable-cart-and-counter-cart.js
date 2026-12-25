@@ -90,7 +90,7 @@ export function drawCart(ctx, x, deckY, width, opts = {}) {
   ctx.scale(u, u);
   const body = ghost ? "#c9b18a" : "#7a4a28";
   const bodyDark = ghost ? "#2e4266" : "#5f3a20";
-  // hanger arms up to the cable + pulley wheels riding it
+  // hanger: anchored pulley, far hub
   if (cableY != null) {
     const top = (cableY - deckY) / u;
     ctx.strokeStyle = bodyDark; ctx.lineWidth = 14; ctx.lineCap = "round";
@@ -99,12 +99,13 @@ export function drawCart(ctx, x, deckY, width, opts = {}) {
     ctx.lineWidth = 10;
     line(ctx, -118, top + 14, 118, top + 14);
     [-118, 118].forEach((hx) => {
+      const r = (hx > 0) !== ghost ? 17 : 7;
       ctx.fillStyle = ghost ? "#2e4266" : "#3c3f45";
-      ctx.beginPath(); ctx.arc(hx, top + 6, 17, 0, 7); ctx.fill();
+      ctx.beginPath(); ctx.arc(hx, top + 6, r, 0, 7); ctx.fill();
       ctx.strokeStyle = "#fff6e0"; ctx.lineWidth = 3.5;
-      ctx.beginPath(); ctx.arc(hx, top + 6, 17, 0, 7); ctx.stroke();
+      ctx.beginPath(); ctx.arc(hx, top + 6, r, 0, 7); ctx.stroke();
       ctx.fillStyle = ghost ? "#dfe9f5" : "#c8b280";
-      ctx.beginPath(); ctx.arc(hx, top + 6, 6.5, 0, 7); ctx.fill();
+      ctx.beginPath(); ctx.arc(hx, top + 6, r * .38, 0, 7); ctx.fill();
     });
   }
   // deck frame + side rails
