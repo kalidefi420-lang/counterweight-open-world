@@ -1,13 +1,7 @@
-// Painting the place as an adventure hillside, not a stripe
-// board: dawn sky and layered ridges, then a few large irregular
-// tea fields of very different widths and depths, broken up by
-// a forest mass, village earth, gold meadow, rock outcrop and a
-// stream, so uniform terrace bands cover well under a third of
-// the frame. Tea grows in clustered groves, trees come in four
-// silhouettes at many sizes, and a foreground tree and grassy
-// corners frame the crossing. Edge comes from big shapes —
-// field boundaries, tree crowns, roofs, rock facets — never
-// repeated stamps or contour striping.
+// Adventure hillside, not a stripe board: dawn ridges, large
+// irregular tea fields broken by forest, village earth, meadow,
+// rock and stream. Clustered groves, four tree silhouettes, a
+// foreground tree framing the crossing. Edge from big shapes.
 import { STATIONS } from "./name-twelve-stations-on-the-atlas.js";
 
 export const PALETTE = {
