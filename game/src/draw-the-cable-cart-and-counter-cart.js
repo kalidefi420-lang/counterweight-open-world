@@ -1,13 +1,6 @@
-// The cable cart and its counter-cart, foreground-large: timber
-// deck, tea chests stacked by load count, blue water tank with
-// a visible level and trim valve, red brake wheel the runner
-// braces on, hanger arms up to the cable, wheels and a contact
-// shadow on the terrace below. The counter-cart is the same
-// machine as a PALE SILHOUETTE on its station platform — pale
-// deck/chests/tank/wheels/hanger with a thick dashed navy
-// outline tracing the machine (no glass panel, no bands), so
-// the ghost reads as a place + machine, not a UI box.
-// Level deck, tilt 0 degrees.
+// Cable cart + counter-cart, foreground-large: deck, chests by
+// load count, tank, brake wheel, hanger to cable, shadow.
+// Counter-cart = pale silhouette, dashed navy outline, platform.
 import { shadow, line } from "./paint-the-diagonal-tea-terraces.js";
 
 export function cartBBox(x, deckY, width) {
@@ -24,7 +17,7 @@ export function drawChest(ctx, x, y, w, h, tone = 0, ghost = false) {
   ctx.strokeRect(x, y, w, h);
   ctx.fillStyle = ghost ? "#b8a888" : "#6e4a2a";
   ctx.fillRect(x, y + h * 0.42, w, 7);
-  // v2.1 timber plank seams + lit top edge on every chest
+  // plank seams + lit top edge
   ctx.strokeStyle = ghost ? "rgba(46,66,102,0.75)" : "rgba(78,53,32,0.80)"; ctx.lineWidth = 3.5;
   line(ctx, x + w * 0.25, y + 3, x + w * 0.25, y + h - 3);
   line(ctx, x + w * 0.75, y + 3, x + w * 0.75, y + h - 3);
@@ -48,8 +41,7 @@ export function drawCart(ctx, x, deckY, width, opts = {}) {
           cableY = null, shadowY = null, counter = false } = opts;
   const u = width / 340;
   if (shadowY != null) {
-    // strong contact shadow: dark core under the machine so
-    // cart and counter-cart sit ON their terrace at shrink
+    // contact shadow: machine sits ON its terrace
     ctx.save();
     ctx.fillStyle = "rgba(10,24,14,0.18)";
     ctx.beginPath();
@@ -59,9 +51,7 @@ export function drawCart(ctx, x, deckY, width, opts = {}) {
     shadow(ctx, x + 10 * u, shadowY, width * 0.46, 17 * u);
   }
   if (ghost) {
-    // Station platform BEHIND/under the ghost machine: one
-    // stone slab with a cream lip and three large blocks, so
-    // the counter-cart sits at a real place. No panel fill.
+    // stone station platform under the ghost machine
     const py = deckY + 56 * u;
     ctx.save();
     ctx.fillStyle = "rgba(16,30,20,0.42)";
@@ -102,10 +92,12 @@ export function drawCart(ctx, x, deckY, width, opts = {}) {
       const r = (hx > 0) !== ghost ? 17 : 7;
       ctx.fillStyle = ghost ? "#2e4266" : "#3c3f45";
       ctx.beginPath(); ctx.arc(hx, top + 6, r, 0, 7); ctx.fill();
-      ctx.strokeStyle = "#fff6e0"; ctx.lineWidth = 3.5;
-      ctx.beginPath(); ctx.arc(hx, top + 6, r, 0, 7); ctx.stroke();
-      ctx.fillStyle = ghost ? "#dfe9f5" : "#c8b280";
-      ctx.beginPath(); ctx.arc(hx, top + 6, r * .38, 0, 7); ctx.fill();
+      if (r > 7) { // far end: solid bolt
+        ctx.strokeStyle = "#fff6e0"; ctx.lineWidth = 3.5;
+        ctx.beginPath(); ctx.arc(hx, top + 6, r, 0, 7); ctx.stroke();
+        ctx.fillStyle = ghost ? "#dfe9f5" : "#c8b280";
+        ctx.beginPath(); ctx.arc(hx, top + 6, r * .38, 0, 7); ctx.fill();
+      }
     });
   }
   // deck frame + side rails
@@ -123,7 +115,7 @@ export function drawCart(ctx, x, deckY, width, opts = {}) {
   ctx.strokeStyle = bodyDark; ctx.lineWidth = 8; ctx.lineCap = "round";
   [-162, -54, 54, 162].forEach((rx) => line(ctx, rx, -16, rx, -64));
   line(ctx, -166, -64, 166, -64);
-  // wheels under the deck, touching their rail line
+  // wheels on their rail line
   [-112, 112].forEach((wx) => {
     ctx.fillStyle = ghost ? "#46608c" : "#3c3f45";
     ctx.beginPath(); ctx.arc(wx, 30, 24, 0, 7); ctx.fill();
@@ -135,7 +127,7 @@ export function drawCart(ctx, x, deckY, width, opts = {}) {
   });
   ctx.strokeStyle = ghost ? "rgba(34,56,94,0.9)" : "rgba(60,44,30,0.85)"; ctx.lineWidth = 9;
   line(ctx, -168, 52, 168, 52);
-  // tea chests stacked by real load count (max pictured 6)
+  // tea chests by load count (max 6)
   const pictured = Math.max(0, Math.min(6, loads));
   const slots = [[-158, -78], [-96, -78], [-34, -78], [-128, -132], [-66, -132], [-96, -186]];
   for (let i = 0; i < pictured; i++) {
@@ -147,7 +139,7 @@ export function drawCart(ctx, x, deckY, width, opts = {}) {
     ctx.strokeRect(-158, -78, 180, 60);
     ctx.setLineDash([]);
   }
-  // water tank with level + trim valve wheel
+  // water tank + trim valve
   const tx = 58, ty = -118, tw = 86, th = 100;
   ctx.fillStyle = ghost ? "#c3d8dc" : "#1e5d7e";
   ctx.beginPath(); ctx.roundRect(tx, ty, tw, th, 12); ctx.fill();
@@ -162,7 +154,7 @@ export function drawCart(ctx, x, deckY, width, opts = {}) {
     ctx.strokeStyle = "rgba(255,248,230,0.85)"; ctx.lineWidth = 3.4;
     line(ctx, tx + 8, ty + th * f, tx + 28, ty + th * f);
   });
-  // trim valve: small red wheel on the tank side
+  // trim valve wheel
   ctx.strokeStyle = "#c62f22"; ctx.lineWidth = 5;
   ctx.beginPath(); ctx.arc(tx + tw + 4, ty + 30, 14, 0, 7); ctx.stroke();
   line(ctx, tx + tw - 10, ty + 30, tx + tw + 18, ty + 30);
@@ -185,10 +177,25 @@ export function drawCart(ctx, x, deckY, width, opts = {}) {
     ctx.fillStyle = "#c62f22";
     ctx.fillRect(96, 8, 34, 13);
   }
+  if (cableY != null) {
+    // seated post: cable -> pulley -> post -> frame
+    const ax = ghost ? -118 : 118, top = (cableY - deckY) / u;
+    ctx.lineCap = "round";
+    ctx.strokeStyle = "rgba(255,246,224,0.95)"; ctx.lineWidth = 16;
+    line(ctx, ax, -14, ax, top + 6);
+    ctx.strokeStyle = ghost ? "#22355c" : "#3a2413"; ctx.lineWidth = 10;
+    line(ctx, ax, -14, ax, top + 6);
+    ctx.fillStyle = ctx.strokeStyle;
+    ctx.fillRect(ax - 12, -24, 24, 10); // foot plate
+    ctx.fillStyle = ghost ? "#2e4266" : "#3c3f45";
+    ctx.beginPath(); ctx.arc(ax, top + 6, 17, 0, 7); ctx.fill();
+    ctx.strokeStyle = "#fff6e0"; ctx.lineWidth = 3.5;
+    ctx.beginPath(); ctx.arc(ax, top + 6, 17, 0, 7); ctx.stroke();
+    ctx.fillStyle = ghost ? "#dfe9f5" : "#c8b280";
+    ctx.beginPath(); ctx.arc(ax, top + 6, 6.5, 0, 7); ctx.fill();
+  }
   if (ghost) {
-    // Thick dashed navy outline TRACING the silhouette:
-    // chest stack, tank and deck as one machine outline,
-    // open sky/terrace visible around and above it.
+    // thick dashed navy outline tracing the silhouette
     ctx.strokeStyle = "rgba(34,56,94,0.97)"; ctx.lineWidth = 9.5;
     ctx.setLineDash([24, 14]); ctx.lineCap = "round"; ctx.lineJoin = "round";
     const chestTop = pictured > 3 ? -138 : -84;
@@ -208,9 +215,7 @@ export function drawCart(ctx, x, deckY, width, opts = {}) {
     ctx.closePath();
     ctx.stroke();
     ctx.setLineDash([]);
-    // LARGE translucent drop arrow beside the hanger, halo
-    // under navy: this machine drops to its station ring as
-    // yours rises — causality readable masked at 256px
+    // large drop arrow: this machine drops as yours rises
     ctx.lineCap = "round";
     ctx.strokeStyle = "rgba(255,246,224,0.90)"; ctx.lineWidth = 26;
     line(ctx, -208, -184, -208, -72);
@@ -224,7 +229,7 @@ export function drawCart(ctx, x, deckY, width, opts = {}) {
     ctx.beginPath();
     ctx.moveTo(-208, -30); ctx.lineTo(-235, -79); ctx.lineTo(-181, -79);
     ctx.closePath(); ctx.fill();
-    // ghost copies above: where it was a breath ago (falling)
+    // ghost copies above (falling)
     ctx.strokeStyle = "rgba(34,56,94,0.45)"; ctx.lineWidth = 11;
     line(ctx, -208, -234, -208, -204);
     ctx.strokeStyle = "rgba(34,56,94,0.22)";
