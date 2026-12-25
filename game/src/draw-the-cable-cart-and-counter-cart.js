@@ -1,6 +1,4 @@
-// Cable cart + counter-cart, foreground-large: deck, chests by
-// load count, tank, brake wheel, hanger to cable, shadow.
-// Counter-cart = pale silhouette, dashed navy outline, platform.
+// Cable cart + counter-cart: deck, chests, tank, brake, hanger.
 import { shadow, line } from "./paint-the-diagonal-tea-terraces.js";
 
 export function cartBBox(x, deckY, width) {
@@ -41,7 +39,6 @@ export function drawCart(ctx, x, deckY, width, opts = {}) {
           cableY = null, shadowY = null, counter = false } = opts;
   const u = width / 340;
   if (shadowY != null) {
-    // contact shadow: machine sits ON its terrace
     ctx.save();
     ctx.fillStyle = "rgba(10,24,14,0.18)";
     ctx.beginPath();
@@ -51,7 +48,6 @@ export function drawCart(ctx, x, deckY, width, opts = {}) {
     shadow(ctx, x + 10 * u, shadowY, width * 0.46, 17 * u);
   }
   if (ghost) {
-    // stone station platform under the ghost machine
     const py = deckY + 56 * u;
     ctx.save();
     ctx.fillStyle = "rgba(16,30,20,0.42)";
@@ -89,10 +85,10 @@ export function drawCart(ctx, x, deckY, width, opts = {}) {
     ctx.lineWidth = 10;
     line(ctx, -118, top + 14, 118, top + 14);
     [-118, 118].forEach((hx) => {
-      const r = (hx > 0) !== ghost ? 17 : 7;
+      const r = (hx > 0) !== ghost ? 17 : 5; // far end: solid bolt
       ctx.fillStyle = ghost ? "#2e4266" : "#3c3f45";
       ctx.beginPath(); ctx.arc(hx, top + 6, r, 0, 7); ctx.fill();
-      if (r > 7) { // far end: solid bolt
+      if (r > 7) {
         ctx.strokeStyle = "#fff6e0"; ctx.lineWidth = 3.5;
         ctx.beginPath(); ctx.arc(hx, top + 6, r, 0, 7); ctx.stroke();
         ctx.fillStyle = ghost ? "#dfe9f5" : "#c8b280";
@@ -105,7 +101,6 @@ export function drawCart(ctx, x, deckY, width, opts = {}) {
   ctx.fillRect(-170, -16, 340, 20);
   ctx.fillStyle = ghost ? "#a68f68" : bodyDark;
   ctx.fillRect(-170, 4, 340, 12);
-  // dark silhouette edge around the whole deck
   ctx.strokeStyle = bodyDark; ctx.lineWidth = 5.5; ctx.lineJoin = "round";
   ctx.strokeRect(-170, -16, 340, 32);
   ctx.strokeStyle = ghost ? "rgba(34,56,94,0.9)" : "rgba(30,20,12,0.9)"; ctx.lineWidth = 4;
@@ -115,7 +110,6 @@ export function drawCart(ctx, x, deckY, width, opts = {}) {
   ctx.strokeStyle = bodyDark; ctx.lineWidth = 8; ctx.lineCap = "round";
   [-162, -54, 54, 162].forEach((rx) => line(ctx, rx, -16, rx, -64));
   line(ctx, -166, -64, 166, -64);
-  // wheels on their rail line
   [-112, 112].forEach((wx) => {
     ctx.fillStyle = ghost ? "#46608c" : "#3c3f45";
     ctx.beginPath(); ctx.arc(wx, 30, 24, 0, 7); ctx.fill();
@@ -187,6 +181,14 @@ export function drawCart(ctx, x, deckY, width, opts = {}) {
     line(ctx, ax, -14, ax, top + 6);
     ctx.fillStyle = ctx.strokeStyle;
     ctx.fillRect(ax - 12, -24, 24, 10); // foot plate
+    if (!ghost) { // cable leaves the pulley down to the brake hub
+      ctx.strokeStyle = "rgba(255,246,224,0.95)"; ctx.lineWidth = 13;
+      line(ctx, ax, top + 6, bx, by);
+      ctx.strokeStyle = "#241a10"; ctx.lineWidth = 8;
+      line(ctx, ax, top + 6, bx, by);
+      ctx.fillStyle = "#3c3f45";
+      ctx.beginPath(); ctx.arc(bx, by, 7, 0, 7); ctx.fill();
+    }
     ctx.fillStyle = ghost ? "#2e4266" : "#3c3f45";
     ctx.beginPath(); ctx.arc(ax, top + 6, 17, 0, 7); ctx.fill();
     ctx.strokeStyle = "#fff6e0"; ctx.lineWidth = 3.5;
@@ -195,7 +197,6 @@ export function drawCart(ctx, x, deckY, width, opts = {}) {
     ctx.beginPath(); ctx.arc(ax, top + 6, 6.5, 0, 7); ctx.fill();
   }
   if (ghost) {
-    // thick dashed navy outline tracing the silhouette
     ctx.strokeStyle = "rgba(34,56,94,0.97)"; ctx.lineWidth = 9.5;
     ctx.setLineDash([24, 14]); ctx.lineCap = "round"; ctx.lineJoin = "round";
     const chestTop = pictured > 3 ? -138 : -84;
@@ -215,25 +216,24 @@ export function drawCart(ctx, x, deckY, width, opts = {}) {
     ctx.closePath();
     ctx.stroke();
     ctx.setLineDash([]);
-    // large drop arrow: this machine drops as yours rises
+    // drop arrow overlapping the load: this machine drops
     ctx.lineCap = "round";
     ctx.strokeStyle = "rgba(255,246,224,0.90)"; ctx.lineWidth = 26;
-    line(ctx, -208, -184, -208, -72);
+    line(ctx, -162, -184, -162, -72);
     ctx.strokeStyle = "rgba(34,56,94,0.92)"; ctx.lineWidth = 16;
-    line(ctx, -208, -184, -208, -72);
+    line(ctx, -162, -184, -162, -72);
     ctx.fillStyle = "rgba(255,246,224,0.92)";
     ctx.beginPath();
-    ctx.moveTo(-208, -20); ctx.lineTo(-243, -82); ctx.lineTo(-173, -82);
+    ctx.moveTo(-162, -20); ctx.lineTo(-197, -82); ctx.lineTo(-127, -82);
     ctx.closePath(); ctx.fill();
     ctx.fillStyle = "rgba(34,56,94,0.95)";
     ctx.beginPath();
-    ctx.moveTo(-208, -30); ctx.lineTo(-235, -79); ctx.lineTo(-181, -79);
+    ctx.moveTo(-162, -30); ctx.lineTo(-189, -79); ctx.lineTo(-135, -79);
     ctx.closePath(); ctx.fill();
-    // ghost copies above (falling)
     ctx.strokeStyle = "rgba(34,56,94,0.45)"; ctx.lineWidth = 11;
-    line(ctx, -208, -234, -208, -204);
+    line(ctx, -162, -234, -162, -204);
     ctx.strokeStyle = "rgba(34,56,94,0.22)";
-    line(ctx, -208, -284, -208, -258);
+    line(ctx, -162, -284, -162, -258);
   }
   ctx.restore();
 }
