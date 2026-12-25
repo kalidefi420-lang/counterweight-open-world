@@ -77,7 +77,7 @@ export function drawCart(ctx, x, deckY, width, opts = {}) {
   ctx.save();
   ctx.translate(x, deckY);
   ctx.scale(u, u);
-  const body = ghost ? "#a9c2de" : "#7a4a28";
+  const body = ghost ? "#c9b18a" : "#7a4a28";
   const bodyDark = ghost ? "#2e4266" : "#5f3a20";
   // hanger arms up to the cable + pulley wheels riding it
   if (cableY != null) {
@@ -97,7 +97,7 @@ export function drawCart(ctx, x, deckY, width, opts = {}) {
   // deck frame + side rails
   ctx.fillStyle = body;
   ctx.fillRect(-170, -16, 340, 20);
-  ctx.fillStyle = ghost ? "#8fa8c4" : bodyDark;
+  ctx.fillStyle = ghost ? "#a68f68" : bodyDark;
   ctx.fillRect(-170, 4, 340, 12);
   ctx.strokeStyle = ghost ? "rgba(34,56,94,0.9)" : "rgba(30,20,12,0.9)"; ctx.lineWidth = 4;
   for (let px = -128; px <= 128; px += 64) line(ctx, px, -16, px, 16);
@@ -132,10 +132,10 @@ export function drawCart(ctx, x, deckY, width, opts = {}) {
   }
   // water tank with level + trim valve wheel
   const tx = 58, ty = -118, tw = 86, th = 100;
-  ctx.fillStyle = ghost ? "#bcd6ee" : "#1e5d7e";
+  ctx.fillStyle = ghost ? "#c3d8dc" : "#1e5d7e";
   ctx.beginPath(); ctx.roundRect(tx, ty, tw, th, 12); ctx.fill();
   const level = Math.max(0.06, Math.min(1, tank / 100));
-  ctx.fillStyle = ghost ? "#6fa8d4" : "#2ea8b8";
+  ctx.fillStyle = ghost ? "#86b6c4" : "#2ea8b8";
   ctx.beginPath();
   ctx.roundRect(tx + 6, ty + th * (1 - level) + 4, tw - 12, th * level - 10, 8);
   ctx.fill();
@@ -172,7 +172,7 @@ export function drawCart(ctx, x, deckY, width, opts = {}) {
     // Thick dashed navy outline TRACING the silhouette:
     // chest stack, tank and deck as one machine outline,
     // open sky/terrace visible around and above it.
-    ctx.strokeStyle = "#22385e"; ctx.lineWidth = 8;
+    ctx.strokeStyle = "rgba(34,56,94,0.85)"; ctx.lineWidth = 5.5;
     ctx.setLineDash([22, 14]); ctx.lineCap = "round"; ctx.lineJoin = "round";
     const chestTop = pictured > 3 ? -138 : -84;
     ctx.beginPath();

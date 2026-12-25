@@ -19,7 +19,11 @@ export function drawStation(ctx, state, view, st) {
   shadow(ctx, p.x + 6 * u, p.y + 34 * u, 104 * u, 17 * u);
   ctx.save();
   ctx.translate(p.x, p.y);
-  ctx.scale(u * 0.9, u * 0.9);
+  // twelve places, not twelve stamps: size, facing and roof
+  // pitch vary by station so the village reads hand-built
+  const sizeVar = [0.86, 0.98, 0.9, 1.04, 1.08, 0.94, 0.88, 1.0, 1.06, 0.96, 1.02, 1.12][st.id];
+  const flip = st.id % 3 === 1 ? -1 : 1;
+  ctx.scale(u * 0.9 * sizeVar * flip, u * 0.9 * sizeVar);
   // stone platform: big alternating cream/grey/tan blocks with
   // dark gaps — a built terrace edge, readable at shrink
   ctx.fillStyle = "#6e6250";
@@ -66,8 +70,11 @@ export function drawStation(ctx, state, view, st) {
   line(ctx, 40, -32, 40, -10);
   // big red tiled roof with ridge cap and tile rows
   ctx.fillStyle = st.roof;
+  const roofTop = -92 - (st.id % 3) * 9;      // pitch varies
+  const ridgeHalf = [38, 14, 52][st.id % 3];  // trapezoid / gable / wide hip
   ctx.beginPath();
-  ctx.moveTo(-86, -42); ctx.lineTo(-38, -92); ctx.lineTo(38, -92); ctx.lineTo(86, -42);
+  ctx.moveTo(-88, -42); ctx.lineTo(-ridgeHalf, roofTop);
+  ctx.lineTo(ridgeHalf, roofTop); ctx.lineTo(88, -42);
   ctx.closePath(); ctx.fill();
   ctx.fillStyle = "rgba(0,0,0,0.16)";
   ctx.beginPath();
@@ -88,9 +95,20 @@ export function drawStation(ctx, state, view, st) {
   for (const rx of [-58, -30, 30, 58]) {
     line(ctx, rx * 0.52, -90, rx, -44);
   }
-  ctx.strokeStyle = "rgba(90,64,40,0.65)"; ctx.lineWidth = 4;
+  ctx.strokeStyle = "rgba(80,54,32,0.92)"; ctx.lineWidth = 4.6;
   line(ctx, -62, -28, 62, -28);
   line(ctx, -62, -12, 62, -12);
+  // scalloped tile rows following the roof slope
+  ctx.strokeStyle = "rgba(62,18,10,0.92)"; ctx.lineWidth = 4.2;
+  for (let rowI = 0; rowI < 3; rowI++) {
+    const ry = -52 - rowI * 15;
+    const half = 74 - rowI * 15;
+    for (let tx = -half; tx < half; tx += 17) {
+      ctx.beginPath();
+      ctx.ellipse(tx + 8, ry, 9, 6, 0, 0.15, Math.PI - 0.15);
+      ctx.stroke();
+    }
+  }
   ctx.strokeStyle = "#5f1f12"; ctx.lineWidth = 7;
   ctx.beginPath();
   ctx.moveTo(-86, -42); ctx.lineTo(-38, -92); ctx.lineTo(38, -92); ctx.lineTo(86, -42);

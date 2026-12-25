@@ -22,11 +22,18 @@ function cloud(ctx, x, y, s, dark) {
   ctx.fillStyle = top;
   ctx.beginPath(); ctx.ellipse(x, y - 8 * s, 62 * s, 34 * s, 0, 0, 7); ctx.fill();
   ctx.beginPath(); ctx.ellipse(x - 18 * s, y - 24 * s, 38 * s, 24 * s, 0, 0, 7); ctx.fill();
-  // one soft belly outline grounds the flat cloud
-  ctx.strokeStyle = dark ? "rgba(24,28,44,0.9)" : "rgba(156,90,56,0.85)";
-  ctx.lineWidth = 5;
-  ctx.beginPath(); ctx.ellipse(x, y + 20 * s, 86 * s, 20 * s, 0, 0.15, Math.PI - 0.15); ctx.stroke();
-  ctx.beginPath(); ctx.ellipse(x, y - 8 * s, 62 * s, 34 * s, 0, Math.PI * 1.05, Math.PI * 1.95); ctx.stroke();
+  // lobe shading arcs so clouds carry illustration detail
+  ctx.strokeStyle = dark ? "rgba(24,28,48,0.6)" : "rgba(166,110,76,0.45)";
+  ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.ellipse(x - 42 * s, y + 8 * s, 48 * s, 26 * s, 0, 0.2, Math.PI - 0.2); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(x + 46 * s, y + 8 * s, 50 * s, 27 * s, 0, 0.2, Math.PI - 0.2); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(x, y - 8 * s, 62 * s, 34 * s, 0, 0.35, Math.PI - 0.35); ctx.stroke();
+  ctx.strokeStyle = dark ? "rgba(200,205,230,0.5)" : "rgba(255,246,224,0.9)";
+  ctx.beginPath(); ctx.ellipse(x - 18 * s, y - 24 * s, 38 * s, 24 * s, 0, Math.PI * 1.1, Math.PI * 1.8); ctx.stroke();
+  // painterly edge: one warm rim light, no hard outline stamp
+  ctx.strokeStyle = dark ? "rgba(200,205,230,0.35)" : "rgba(255,240,210,0.65)";
+  ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.ellipse(x, y - 8 * s, 62 * s, 34 * s, 0, Math.PI * 1.08, Math.PI * 1.72); ctx.stroke();
 }
 
 export function drawClouds(ctx, state, view) {
@@ -47,8 +54,8 @@ export function drawClouds(ctx, state, view) {
       ctx.restore();
     }
   }
-  ctx.globalAlpha = dark ? 0.97 : 0.94;
-  const n = dark ? 5 : 5;
+  ctx.globalAlpha = dark ? 0.96 : 0.88;
+  const n = dark ? 5 : 4;
   for (let i = 0; i < n; i++) {
     const drift = ((state.time * (6 + i * 2) + i * 320) % 1520) - 130;
     const x = dark ? 150 + i * 260 + Math.sin(state.time * 0.3 + i) * 12 : drift;

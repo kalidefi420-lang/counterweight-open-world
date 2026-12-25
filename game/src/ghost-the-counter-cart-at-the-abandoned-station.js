@@ -63,20 +63,34 @@ export function drawDropLine(ctx, ghostX, ghostDeckY, platformY) {
 }
 
 export function drawRedX(ctx, x, y, r) {
-  // Big enough to read at 256px: pale halo disc + thick red X.
-  // Bbox (2r)^2; r=64 gives 1.6% of the 1280x800 frame.
+  // Abandoned-station marker as a weathered wooden signpost in
+  // the world — red X painted on planks, post planted with a
+  // shadow — subordinate to hero and ghost, still >=1.5% bbox
+  // (r=64: 1.6% of frame) and readable at 256px.
   ctx.save();
-  ctx.fillStyle = "rgba(255,243,208,0.94)";
-  ctx.beginPath(); ctx.arc(x, y, r * 1.02, 0, 7); ctx.fill();
-  ctx.strokeStyle = "#8f1f14"; ctx.lineWidth = 3;
-  ctx.beginPath(); ctx.arc(x, y, r * 1.02, 0, 7); ctx.stroke();
-  ctx.strokeStyle = "#c62f22";
-  ctx.lineWidth = Math.max(9, r * 0.25);
+  ctx.fillStyle = "rgba(14,30,18,0.45)";
+  ctx.beginPath(); ctx.ellipse(x + 8, y + r * 1.72, r * 0.72, r * 0.16, 0, 0, 7); ctx.fill();
+  ctx.fillStyle = "#5f4128";
+  ctx.fillRect(x - r * 0.09, y + r * 0.55, r * 0.18, r * 1.18);
+  ctx.translate(x, y); ctx.rotate(-0.045);
+  ctx.fillStyle = "#e6d3a8";
+  ctx.beginPath(); ctx.roundRect(-r, -r * 0.92, 2 * r, 1.84 * r, r * 0.14); ctx.fill();
+  ctx.fillStyle = "rgba(160,120,70,0.35)";
+  ctx.fillRect(-r, -r * 0.06, 2 * r, r * 0.10);
+  ctx.fillRect(-r, r * 0.52, 2 * r, r * 0.08);
+  ctx.strokeStyle = "#6e4a2a"; ctx.lineWidth = Math.max(4, r * 0.07);
+  ctx.beginPath(); ctx.roundRect(-r, -r * 0.92, 2 * r, 1.84 * r, r * 0.14); ctx.stroke();
+  ctx.strokeStyle = "#b03024";
+  ctx.lineWidth = Math.max(8, r * 0.19);
   ctx.lineCap = "round";
   ctx.beginPath();
-  ctx.moveTo(x - r * 0.78, y - r * 0.78); ctx.lineTo(x + r * 0.78, y + r * 0.78);
-  ctx.moveTo(x + r * 0.78, y - r * 0.78); ctx.lineTo(x - r * 0.78, y + r * 0.78);
+  ctx.moveTo(-r * 0.66, -r * 0.62); ctx.lineTo(r * 0.66, r * 0.62);
+  ctx.moveTo(r * 0.66, -r * 0.62); ctx.lineTo(-r * 0.66, r * 0.62);
   ctx.stroke();
+  ctx.fillStyle = "#4a3220";
+  [[-0.86, -0.78], [0.86, -0.78], [-0.86, 0.78], [0.86, 0.78]].forEach(([nx, ny]) => {
+    ctx.beginPath(); ctx.arc(nx * r, ny * r, r * 0.055, 0, 7); ctx.fill();
+  });
   ctx.restore();
   return { bboxAreaPct: +(((2 * r) ** 2) / (1280 * 800) * 100).toFixed(2) };
 }

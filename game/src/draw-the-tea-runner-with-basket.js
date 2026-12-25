@@ -80,9 +80,9 @@ export function drawRunner(ctx, x, feetY, height, opts = {}) {
     const sw = Math.sin(walk) * 18;
     arm(20, -132, 38, -104, 34 + sw, -80);
     arm(-20, -132, -38, -104, -34 - sw, -80);
-  } else { // brace: both hands forward on brake wheel / cable
-    arm(20, -132, 56, -118, 90, -106);
-    arm(-20, -132, 40, -104, 78, -88);
+  } else { // brace: both hands ON the brake wheel rim, feet on deck
+    arm(20, -132, 62, -104, 102, -80);
+    arm(-20, -132, 44, -96, 88, -62);
   }
   // head: face, hair, red scarf with tail flying
   ctx.fillStyle = "#e8b98d";

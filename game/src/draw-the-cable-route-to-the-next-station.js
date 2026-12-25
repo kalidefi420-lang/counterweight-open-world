@@ -48,11 +48,11 @@ export function drawRouteBetween(ctx, state, a, b) {
   const sag = 14 + sagPx(state.cart.kg) * 0.9;
   ctx.save();
   ctx.lineCap = "round";
-  ctx.strokeStyle = "rgba(240,168,72,0.66)";   // route band
-  ctx.lineWidth = 40;
+  ctx.strokeStyle = "rgba(240,178,92,0.40)";   // soft route glow
+  ctx.lineWidth = 34;
   sagCurve(ctx, a, b, sag);
   ctx.strokeStyle = "#241a10";                  // the cable itself
-  ctx.lineWidth = 11;
+  ctx.lineWidth = 10;
   sagCurve(ctx, a, b, sag);
   ctx.strokeStyle = "#fff6e0";                  // cream dashes
   ctx.lineWidth = 5;

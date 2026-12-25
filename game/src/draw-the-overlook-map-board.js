@@ -58,60 +58,61 @@ export function drawMapBoard(ctx, state, x, y, w, h) {
     ctx.closePath(); ctx.fill();
     ctx.strokeStyle = "rgba(36,28,56,0.9)"; ctx.lineWidth = 4; ctx.stroke();
   }
-  // five broad terrace bands below the sky diagonal, each cut
-  // into two fields of contrasting colour
-  const bandCols = [
-    ["#7ab84e", "#35705e", "#a8943a"], ["#24543a", "#a8b84e", "#2a7d6e"],
-    ["#2a7d6e", "#b07c3e", "#4a9a52"], ["#4a9a52", "#1c4630", "#8fae4a"],
-    ["#8fae4a", "#2e6e4e", "#c49a52"], ["#1e4d42", "#97b854", "#35705e"],
-    ["#3d8a5a", "#633e22", "#7ab84e"],
+  // Irregular painted fields like the real hillside: four
+  // uneven rows, wavy boundaries, diagonal divisions, a forest
+  // mass and the stream ribbon — a map of a place, not stripes.
+  const fieldRows = [
+    { top: 0.40, h: 0.17, cols: ["#7ab84e", "#35705e", "#a8b84e"] },
+    { top: 0.55, h: 0.13, cols: ["#2a7d6e", "#8fae4a", "#b07c3e"] },
+    { top: 0.66, h: 0.19, cols: ["#24543a", "#5d9a44", "#2e6e4e"] },
+    { top: 0.83, h: 0.20, cols: ["#3d8a5a", "#1e4d42", "#97b854"] },
   ];
-  const BH = 0.089;
-  for (let i = 0; i < 7; i++) {
-    const topL = 0.42 + i * BH, topR = 0.22 + i * BH;
-    const split = 0.30 + (i % 3) * 0.18;
-    const split2 = Math.min(0.92, split + 0.34);
-    const splitTop = topL + (topR - topL) * split;
-    // each band three patchwork fields, two-tone sun/shade
-    for (const [fx0, fx1, col] of [[0, split, bandCols[i][0]], [split, split2, bandCols[i][1]], [split2, 1, bandCols[i][2]]]) {
-      const t0 = topL + (topR - topL) * fx0, t1 = topL + (topR - topL) * fx1;
-      ctx.fillStyle = col;
+  fieldRows.forEach((row, ri) => {
+    const splits = [0, 0.34 + (ri % 2) * 0.14, 0.68 - (ri % 3) * 0.07, 1];
+    for (let s = 0; s < 3; s++) {
+      const fx0 = splits[s], fx1 = splits[s + 1];
+      const slope = (fx) => row.top - fx * 0.16;
+      const wob = Math.sin(ri * 2.4 + s * 1.7) * 0.022;
+      ctx.fillStyle = row.cols[s];
       ctx.beginPath();
-      ctx.moveTo(x + w * fx0, y + h * t0);
-      ctx.lineTo(x + w * fx1, y + h * t1);
-      ctx.lineTo(x + w * fx1, y + h * (t1 + BH * 0.55));
-      ctx.lineTo(x + w * fx0, y + h * (t0 + BH * 0.55));
+      ctx.moveTo(x + w * fx0, y + h * slope(fx0));
+      ctx.quadraticCurveTo(x + w * ((fx0 + fx1) / 2),
+                           y + h * (slope((fx0 + fx1) / 2) + wob),
+                           x + w * fx1, y + h * slope(fx1));
+      ctx.lineTo(x + w * (fx1 - 0.03), y + h * (slope(fx1) + row.h));
+      ctx.quadraticCurveTo(x + w * ((fx0 + fx1) / 2),
+                           y + h * (slope((fx0 + fx1) / 2) + row.h - wob),
+                           x + w * (fx0 + 0.02), y + h * (slope(fx0) + row.h));
       ctx.closePath(); ctx.fill();
-      ctx.fillStyle = "rgba(14,34,20,0.38)";
+      ctx.strokeStyle = "rgba(14,38,24,0.65)"; ctx.lineWidth = 4; ctx.stroke();
+      // one contour arc per field, following the painted land
+      ctx.strokeStyle = "rgba(16,44,26,0.5)"; ctx.lineWidth = 3.5;
       ctx.beginPath();
-      ctx.moveTo(x + w * fx0, y + h * (t0 + BH * 0.55));
-      ctx.lineTo(x + w * fx1, y + h * (t1 + BH * 0.55));
-      ctx.lineTo(x + w * fx1, y + h * (t1 + BH));
-      ctx.lineTo(x + w * fx0, y + h * (t0 + BH));
-      ctx.closePath(); ctx.fill();
-    }
-    // dark contour under the lip, then segmented cream wall
-    ctx.strokeStyle = "rgba(12,30,18,0.92)"; ctx.lineWidth = 7; ctx.lineCap = "butt";
-    ctx.beginPath();
-    ctx.moveTo(x + 4, y + h * (topL + BH) + 5);
-    ctx.lineTo(x + w - 4, y + h * (topR + BH) + 5);
-    ctx.stroke();
-    ctx.strokeStyle = "#e2d3ac"; ctx.lineWidth = 6;
-    ctx.setLineDash([70, 26]);
-    ctx.beginPath();
-    ctx.moveTo(x + 4, y + h * (topL + BH));
-    ctx.lineTo(x + w - 4, y + h * (topR + BH));
-    ctx.stroke();
-    ctx.setLineDash([]);
-    ctx.strokeStyle = "rgba(18,40,24,0.88)"; ctx.lineWidth = 5;
-    for (const sp of [split, split2]) {
-      const st = topL + (topR - topL) * sp;
-      ctx.beginPath();
-      ctx.moveTo(x + w * sp, y + h * st);
-      ctx.lineTo(x + w * sp, y + h * (st + BH));
+      ctx.moveTo(x + w * (fx0 + 0.05), y + h * (slope(fx0 + 0.05) + row.h * 0.55));
+      ctx.quadraticCurveTo(x + w * ((fx0 + fx1) / 2),
+                           y + h * (slope((fx0 + fx1) / 2) + row.h * 0.62),
+                           x + w * (fx1 - 0.05), y + h * (slope(fx1 - 0.05) + row.h * 0.55));
       ctx.stroke();
     }
-  }
+  });
+  // forest mass + stream ribbon painted across the fields
+  ctx.fillStyle = "#1c4630";
+  ctx.beginPath(); ctx.ellipse(x + w * 0.16, y + h * 0.66, 74, 52, -0.2, 0, 7); ctx.fill();
+  ctx.fillStyle = "#2e6e4e";
+  ctx.beginPath(); ctx.ellipse(x + w * 0.13, y + h * 0.62, 48, 34, -0.2, 0, 7); ctx.fill();
+  ctx.fillStyle = "#7fb84e";
+  ctx.beginPath(); ctx.ellipse(x + w * 0.10, y + h * 0.59, 28, 18, -0.3, 0, 7); ctx.fill();
+  ctx.strokeStyle = "#2e9db8"; ctx.lineWidth = 17; ctx.lineCap = "round";
+  ctx.beginPath();
+  ctx.moveTo(x + w * 0.96, y + h * 0.40);
+  ctx.quadraticCurveTo(x + w * 0.80, y + h * 0.66, x + w * 0.58, y + h * 0.98);
+  ctx.stroke();
+  ctx.strokeStyle = "rgba(240,252,252,0.85)"; ctx.lineWidth = 5;
+  ctx.setLineDash([26, 30]);
+  ctx.beginPath();
+  ctx.moveTo(x + w * 0.96, y + h * 0.40);
+  ctx.quadraticCurveTo(x + w * 0.80, y + h * 0.66, x + w * 0.58, y + h * 0.98);
+  ctx.stroke(); ctx.setLineDash([]);
   // CALM board: three solid tree blobs + ONE hedge ribbon of
   // four broad scallops along a single band. Rest is open field.
   for (const [fx, fy] of [[0.18, 0.62], [0.68, 0.52], [0.86, 0.74]]) {

@@ -224,7 +224,7 @@ function drawCover(view) {
   // hero + cart foreground, crossing in motion, brake in hand
   drawCart(ctx, 545, 610, 365, { loads: state.cart.loads, tank: state.cart.tank,
            brake: true, cableY: 382, shadowY: 668 });
-  drawRunner(ctx, 588, 610, 190, { pose: "brace", face: 1 });
+  drawRunner(ctx, 588, 594, 190, { pose: "brace", face: 1 });
   drawClouds(ctx, state, view);
   countsPill(`${countsStrip(state)} · ${fmtClock(state.timer)}`);
   drawChecklist(ctx, state, 18, 64, 3);
@@ -249,7 +249,7 @@ function drawYard(view) {
   drawHoist(ctx, 712, 652, 1.05, Math.sin(state.time * 1.4) * 0.5);
   drawCart(ctx, 505, 600, 360, { loads: state.cart.loads, tank: state.cart.tank,
            brake: true, cableY: 420, shadowY: 652 });
-  drawRunner(ctx, 580, 600, 188, { pose: "haul", face: 1 });
+  drawRunner(ctx, 580, 584, 188, { pose: "haul", face: 1 });
   drawClouds(ctx, state, view);
   countsPill(`${countsStrip(state)} · ${fmtClock(state.timer)}`);
   drawChecklist(ctx, state, 18, 64, 2);
@@ -271,7 +271,7 @@ function drawStorm(view) {
   labelTag(ctx, 705, 150, "Summit Tea House", "rgba(255,248,230,0.94)", "#33261a", 17);
   drawCart(ctx, 430, 590, 360, { loads: state.cart.loads, tank: state.cart.tank,
            brake: true, cableY: 410, shadowY: 648 });
-  drawRunner(ctx, 475, 590, 186, { pose: "brace", face: 1 });
+  drawRunner(ctx, 475, 574, 186, { pose: "brace", face: 1 });
   drawClouds(ctx, state, view);
   drawRain(ctx, state, 1);
   countsPill(`${countsStrip(state)} · ${fmtClock(state.timer)}`);
