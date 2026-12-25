@@ -59,22 +59,33 @@ export function drawRouteBetween(ctx, state, a, b) {
   ctx.setLineDash([20, 15]);
   sagCurve(ctx, a, b, sag);
   ctx.setLineDash([]);
-  // chevrons marching toward the chosen station
+  // big painted chevrons marching up-cable toward the ghost:
+  // the rise direction, integrated in the route band itself
   const dir = Math.sign(b.x - a.x) || 1;
+  const slope = Math.atan2(b.y - a.y, Math.abs(b.x - a.x));
   for (let i = 1; i <= 3; i++) {
     const t = i / 4;
     const x = a.x + (b.x - a.x) * t;
     const y = a.y + (b.y - a.y) * t + Math.sin(t * Math.PI) * sag * 0.92;
     ctx.save();
-    ctx.translate(x, y - 24);
-    ctx.scale(dir, 1);
+    ctx.translate(x, y - 34);
+    ctx.scale(dir, 1); ctx.rotate(slope);
     ctx.beginPath();
-    ctx.moveTo(-12, -13); ctx.lineTo(14, 0); ctx.lineTo(-12, 13); ctx.lineTo(-3, 0);
+    ctx.moveTo(-20, -21); ctx.lineTo(24, 0); ctx.lineTo(-20, 21); ctx.lineTo(-5, 0);
     ctx.closePath();
-    ctx.fillStyle = "#d98a3a"; ctx.fill();
-    ctx.strokeStyle = "#fff6e0"; ctx.lineWidth = 3.4; ctx.stroke();
+    ctx.fillStyle = "#e07b24"; ctx.fill();
+    ctx.strokeStyle = "#fff6e0"; ctx.lineWidth = 5; ctx.lineJoin = "round"; ctx.stroke();
     ctx.restore();
   }
+  // pulley rings at both anchors: cable visibly ATTACHED to
+  // hero cart pulley and ghost cart pulley, not floating
+  [a, b].forEach((p) => {
+    ctx.beginPath(); ctx.arc(p.x, p.y, 17, 0, 7);
+    ctx.fillStyle = "#3c3f45"; ctx.fill();
+    ctx.strokeStyle = "#fff6e0"; ctx.lineWidth = 5; ctx.stroke();
+    ctx.beginPath(); ctx.arc(p.x, p.y, 6, 0, 7);
+    ctx.fillStyle = "#f6c65c"; ctx.fill();
+  });
   ctx.restore();
   const len = Math.hypot(b.x - a.x, b.y - a.y);
   return {

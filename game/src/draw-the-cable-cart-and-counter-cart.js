@@ -75,7 +75,7 @@ export function drawCart(ctx, x, deckY, width, opts = {}) {
     ctx.restore();
   }
   ctx.save();
-  if (ghost) ctx.globalAlpha = 0.60; // next-state preview, subordinate
+  if (ghost) ctx.globalAlpha = 0.84; // next-state preview, readable
   ctx.translate(x, deckY);
   ctx.scale(u, u);
   const body = ghost ? "#c9b18a" : "#7a4a28";
@@ -173,7 +173,7 @@ export function drawCart(ctx, x, deckY, width, opts = {}) {
     // Thick dashed navy outline TRACING the silhouette:
     // chest stack, tank and deck as one machine outline,
     // open sky/terrace visible around and above it.
-    ctx.strokeStyle = "rgba(34,56,94,0.85)"; ctx.lineWidth = 5.5;
+    ctx.strokeStyle = "rgba(34,56,94,0.95)"; ctx.lineWidth = 7.5;
     ctx.setLineDash([22, 14]); ctx.lineCap = "round"; ctx.lineJoin = "round";
     const chestTop = pictured > 3 ? -138 : -84;
     ctx.beginPath();
@@ -192,16 +192,27 @@ export function drawCart(ctx, x, deckY, width, opts = {}) {
     ctx.closePath();
     ctx.stroke();
     ctx.setLineDash([]);
-    // one short dashed drop arrow beside the hanger: this
-    // machine drops to meet yours (mechanic, pictured small)
-    ctx.strokeStyle = "#22385e"; ctx.lineWidth = 6;
-    ctx.setLineDash([12, 9]);
-    line(ctx, -196, -150, -196, -52);
-    ctx.setLineDash([]);
-    ctx.fillStyle = "#22385e";
+    // LARGE translucent drop arrow beside the hanger, halo
+    // under navy: this machine drops to its station ring as
+    // yours rises — causality readable masked at 256px
+    ctx.lineCap = "round";
+    ctx.strokeStyle = "rgba(255,246,224,0.85)"; ctx.lineWidth = 21;
+    line(ctx, -208, -176, -208, -64);
+    ctx.strokeStyle = "rgba(34,56,94,0.88)"; ctx.lineWidth = 13;
+    line(ctx, -208, -176, -208, -64);
+    ctx.fillStyle = "rgba(255,246,224,0.9)";
     ctx.beginPath();
-    ctx.moveTo(-196, -34); ctx.lineTo(-210, -58); ctx.lineTo(-182, -58);
+    ctx.moveTo(-208, -26); ctx.lineTo(-238, -74); ctx.lineTo(-178, -74);
     ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "rgba(34,56,94,0.92)";
+    ctx.beginPath();
+    ctx.moveTo(-208, -36); ctx.lineTo(-230, -72); ctx.lineTo(-186, -72);
+    ctx.closePath(); ctx.fill();
+    // ghost copies above: where it was a breath ago (falling)
+    ctx.strokeStyle = "rgba(34,56,94,0.40)"; ctx.lineWidth = 9;
+    line(ctx, -208, -226, -208, -196);
+    ctx.strokeStyle = "rgba(34,56,94,0.20)";
+    line(ctx, -208, -262, -208, -240);
   }
   ctx.restore();
 }

@@ -89,8 +89,8 @@ function ell(ctx, view, x, y, rx, ry, rot, fill, alpha = 1, outline = false) {
   ctx.ellipse(p.x, p.y, rx * view.scale, ry * view.scale, rot, 0, 7);
   ctx.fill();
   if (outline) {
-    ctx.strokeStyle = "rgba(8,30,18,0.88)";
-    ctx.lineWidth = 4.2 * view.scale + 1.6; ctx.stroke();
+    ctx.strokeStyle = "rgba(8,30,18,0.92)";
+    ctx.lineWidth = 7.4 * view.scale + 2.6; ctx.stroke();
   }
   ctx.restore();
 }
@@ -100,8 +100,8 @@ function drawSky(ctx, storm) {
   const dark = storm > 0.62;
   const g = ctx.createLinearGradient(0, 0, 0, 520);
   if (dark) {
-    g.addColorStop(0, "#2e3248"); g.addColorStop(0.45, "#4c4a62");
-    g.addColorStop(0.8, "#7d6c66"); g.addColorStop(1, "#96806a");
+    g.addColorStop(0, "#454a68"); g.addColorStop(0.45, "#655f7c");
+    g.addColorStop(0.8, "#94806e"); g.addColorStop(1, "#ac9078");
   } else {
     g.addColorStop(0, "#46335f"); g.addColorStop(0.38, "#8a4f66");
     g.addColorStop(0.72, "#cc6c3c"); g.addColorStop(1, "#eab05e");
@@ -154,9 +154,9 @@ function drawSky(ctx, storm) {
    [960, 352, 1030, 430], [1150, 252, 1210, 360], [520, 196, 580, 300],
    [905, 150, 960, 260]].forEach(([x1, y1, x2, y2]) => line(ctx, x1, y1, x2, y2));
   ctx.fillStyle = dark ? "#2c3049" : "#46355f";
-  for (let x = 24; x < 1280; x += 27) {
+  for (let x = 24; x < 1280; x += 48) {
     const y = 452 - x * 0.115 + Math.sin(x * 0.02) * 9;
-    const s = 17 + ((x * 37) % 21);
+    const s = 26 + ((x * 37) % 26);
     ctx.beginPath();
     ctx.moveTo(x - s * 0.5, y); ctx.lineTo(x, y - s * 1.8); ctx.lineTo(x + s * 0.5, y);
     ctx.closePath(); ctx.fill();
@@ -191,8 +191,8 @@ function drawSky(ctx, storm) {
 
 // ---------- irregular tea fields ----------
 const ROWS = [
-  { off: -40, h: 165, cols: ["#86b06a", "#9ab868", "#779e72", "#aeb96a", "#8fae62"] },
-  { off: 125, h: 110, cols: ["#5f9e52", "#7fb84e", "#4e8f5e", "#97b854", "#6da34e", "#a8943a"] },
+  { off: -40, h: 165, cols: ["#a8c48c", "#bccd94", "#9cb894", "#c6cd96", "#aec48e"] },
+  { off: 125, h: 110, cols: ["#84b474", "#9cc474", "#74a87e", "#b2c67c", "#8cb46e", "#bfae62"] },
   { off: 235, h: 190, cols: ["#3f7f4a", "#5d9a44", "#2f6e52", "#7a9a3e", "#4a8a52", "#96683a"] },
   { off: 425, h: 130, cols: ["#35704a", "#4e8a3e", "#2a6248", "#6d9438", "#3d7d5a"] },
   { off: 555, h: 220, cols: ["#2a5d3e", "#3f7a3a", "#24543a", "#5d8a34", "#7a5a2e", "#2e6e4e"] },
@@ -202,10 +202,10 @@ const ROWS = [
 function bushCluster(ctx, view, x, y, s, seed) {
   const r = rng(seed);
   const cols = ["#1e4d33", "#2e6e4e", "#4a9a52", "#67a854", "#35705e"];
-  for (let i = 0; i < 7; i++) {
-    const bx = x + (r() - 0.5) * s * 1.7;
+  for (let i = 0; i < 4; i++) {
+    const bx = x + (r() - 0.5) * s * 1.9;
     const by = y + (r() - 0.5) * s * 0.55;
-    const br = s * (0.30 + r() * 0.30);
+    const br = s * (0.46 + r() * 0.38);
     ell(ctx, view, bx, by, br, br * 0.62, (r() - 0.5) * 0.5,
         cols[Math.floor(r() * cols.length)], 1, true);
     ell(ctx, view, bx - br * 0.25, by - br * 0.28, br * 0.55, br * 0.30,
@@ -255,11 +255,11 @@ function drawFields(ctx, view) {
       // overlapping varied crowns, the terrace edge as planting
       if ((seg + ri) % 2 === 0) {
         const hr = rng(2200 + ri * 131 + seg * 17);
-        const n = Math.max(4, Math.round(wdt / 58));
+        const n = Math.max(3, Math.round(wdt / 96));
         for (let j = 0; j <= n; j++) {
           const hx = x0 + (wdt * j) / n + (hr() - 0.5) * 22;
           const hy = horizonY(hx) + row.off + row.h - 8 + (hr() - 0.5) * 14;
-          const hs = 24 + hr() * 20;
+          const hs = 38 + hr() * 28;
           ell(ctx, view, hx, hy, hs, hs * 0.66, (hr() - 0.5) * 0.4,
               ["#1e4d33", "#2e6e4e", "#24543a", "#35705e"][Math.floor(hr() * 4)], 1, true);
           ell(ctx, view, hx - hs * 0.3, hy - hs * 0.34, hs * 0.5, hs * 0.28,
@@ -269,8 +269,8 @@ function drawFields(ctx, view) {
       // dark land seam around the parcel so fields read as
       // separate planted ground at shrink
       blob(ctx, view, [...top, ...bot]);
-      ctx.strokeStyle = "rgba(12,36,22,0.85)";
-      ctx.lineWidth = 5 * view.scale + 2; ctx.stroke();
+      ctx.strokeStyle = "rgba(12,36,22,0.92)";
+      ctx.lineWidth = 8.6 * view.scale + 3; ctx.stroke();
       // tea contour rows: clustered bushes following the field's
       // own curve in broken runs — planted texture at land scale,
       // rows bend and gap with each parcel, never uniform stripes
@@ -278,13 +278,13 @@ function drawFields(ctx, view) {
       [0.34, 0.68].forEach((frac) => {
         if (tr() < 0.16) return;
         const t0 = 0.06 + tr() * 0.16, t1 = 0.94 - tr() * 0.16;
-        const n = Math.max(4, Math.round((wdt * (t1 - t0)) / 34));
+        const n = Math.max(3, Math.round((wdt * (t1 - t0)) / 62));
         for (let j = 0; j <= n; j++) {
-          if (tr() < 0.14) continue;
+          if (tr() < 0.20) continue;
           const tt = t0 + ((t1 - t0) * j) / n;
           const bx = x0 + wdt * tt + (tr() - 0.5) * 16;
           const by = horizonY(bx) + row.off + row.h * frac + wob(tt) + (tr() - 0.5) * 12;
-          const bs = 15 + tr() * 8;
+          const bs = 26 + tr() * 14;
           ell(ctx, view, bx, by, bs, bs * 0.68, (tr() - 0.5) * 0.4,
               ["#1e4d33", "#2a6446", "#24543a", "#35705e"][Math.floor(tr() * 4)], 1, true);
           ell(ctx, view, bx - bs * 0.32, by - bs * 0.36, bs * 0.52, bs * 0.3,
@@ -296,10 +296,10 @@ function drawFields(ctx, view) {
       // detail that gives flat fields a worked surface
       const hr2 = rng(5200 + ri * 389 + seg * 53);
       ctx.lineCap = "round";
-      for (let j = 0; j < 36; j++) {
+      for (let j = 0; j < 15; j++) {
         const hx = x0 + wdt * (0.08 + hr2() * 0.84);
         const hy = horizonY(hx) + row.off + row.h * (0.52 + hr2() * 0.4);
-        const hl = 30 + hr2() * 34;
+        const hl = 48 + hr2() * 46;
         const p1 = view.toScreen(hx, hy), p2 = view.toScreen(hx + hl, hy - hl * 0.29);
         ctx.strokeStyle = j % 3 === 0
           ? "rgba(228,248,182,0.62)" : "rgba(8,34,20,0.66)";
@@ -317,10 +317,10 @@ function drawFields(ctx, view) {
       curve(ctx, view, [...bot].reverse()); ctx.stroke();
       // extra clustered tea crowns in the field's upper half
       const cr = rng(6600 + ri * 197 + seg * 29);
-      for (let j = 0; j < 7; j++) {
+      for (let j = 0; j < 4; j++) {
         const cx = x0 + wdt * (0.08 + cr() * 0.84);
         const cy = horizonY(cx) + row.off + row.h * (0.14 + cr() * 0.3);
-        const cs = 17 + cr() * 15;
+        const cs = 28 + cr() * 22;
         ell(ctx, view, cx, cy, cs, cs * 0.66, (cr() - 0.5) * 0.4,
             ["#1e4d33", "#2a6446", "#35705e", "#24543a"][Math.floor(cr() * 4)], 1, true);
         ell(ctx, view, cx - cs * 0.32, cy - cs * 0.36, cs * 0.52, cs * 0.3,
@@ -330,7 +330,7 @@ function drawFields(ctx, view) {
       if ((seg + ri) % 3 !== 2) {
         const cy = row.off + row.h * (0.42 + r() * 0.2);
         ctx.strokeStyle = "rgba(12,40,24,0.92)";
-        ctx.lineWidth = 6.5 * view.scale + 2.5;
+        ctx.lineWidth = 8.5 * view.scale + 3;
         curve(ctx, view, [0.14, 0.5, 0.86].map((t) => {
           const x = x0 + wdt * t;
           return [x, horizonY(x) + cy + wob(t)];
@@ -370,9 +370,9 @@ function drawLandMasses(ctx, view) {
   // silhouettes so the pale far fields end in woodland depth,
   // not a straight clip line
   const tl = rng(808);
-  for (let x = -120; x < 1780; x += 46 + tl() * 30) {
+  for (let x = -120; x < 1780; x += 82 + tl() * 48) {
     const y = horizonY(x) + 46 + tl() * 26;
-    const s = 34 + tl() * 44;
+    const s = 52 + tl() * 56;
     if (tl() < 0.45) {
       const p = view.toScreen(x, y), u = view.scale;
       ctx.fillStyle = ["#2a5d4e", "#24543f", "#306656"][Math.floor(tl() * 3)];
@@ -390,7 +390,7 @@ function drawLandMasses(ctx, view) {
   // flower and grass patches scattered through meadow and
   // village earth: small warm colour at ground scale
   const fl = rng(6060);
-  for (let i = 0; i < 30; i++) {
+  for (let i = 0; i < 14; i++) {
     const x = 60 + fl() * 1420;
     const y = horizonY(x) + 330 + fl() * 520;
     if (y > 990) continue;
@@ -412,7 +412,7 @@ function drawLandMasses(ctx, view) {
   // tufts, stones and bushlets clustered by noise, so no field
   // corner sits empty and flat
   const gd = rng(11223);
-  for (let i = 0; i < 185; i++) {
+  for (let i = 0; i < 84; i++) {
     const x = -40 + gd() * 1700;
     const y = horizonY(x) + 90 + gd() * 760;
     if (y > 1000) continue;
@@ -430,14 +430,14 @@ function drawLandMasses(ctx, view) {
     } else if (kind < 0.72) {
       ctx.fillStyle = ["#8a7f6e", "#a89a80", "#6e6250"][Math.floor(gd() * 3)];
       ctx.beginPath();
-      ctx.ellipse(p.x, p.y, (13 + gd() * 15) * u, (8 + gd() * 7) * u, gd() * 0.6 - 0.3, 0, 7);
+      ctx.ellipse(p.x, p.y, (22 + gd() * 22) * u, (13 + gd() * 11) * u, gd() * 0.6 - 0.3, 0, 7);
       ctx.fill();
       ctx.strokeStyle = "rgba(40,34,28,0.6)"; ctx.lineWidth = 2.6 * u; ctx.stroke();
       ctx.fillStyle = "rgba(240,230,205,0.7)";
       ctx.beginPath();
       ctx.ellipse(p.x - 5 * u, p.y - 4 * u, 8 * u, 3.4 * u, -0.3, 0, 7); ctx.fill();
     } else {
-      ell(ctx, view, x, y, 15 + gd() * 13, 10 + gd() * 8, gd() * 0.5 - 0.25,
+      ell(ctx, view, x, y, 26 + gd() * 20, 17 + gd() * 13, gd() * 0.5 - 0.25,
           ["#1e4d33", "#2e6e4e", "#4a9a52"][Math.floor(gd() * 3)], 0.95, true);
     }
   }
@@ -447,8 +447,8 @@ function drawLandMasses(ctx, view) {
                    [380, 760], [180, 830], [-60, 800], [-140, 680]]);
   ctx.fill();
   const fr = rng(5150);
-  for (let i = 0; i < 50; i++) {
-    const x = -50 + fr() * 460, y = 505 + fr() * 300, s = 20 + fr() * 40;
+  for (let i = 0; i < 24; i++) {
+    const x = -50 + fr() * 460, y = 505 + fr() * 300, s = 38 + fr() * 56;
     ell(ctx, view, x, y, s, s * 0.72, 0,
         ["#24543a", "#2e6e4e", "#35705e", "#1e4d33"][i % 4], 1, true);
     ell(ctx, view, x - s * 0.3, y - s * 0.34, s * 0.5, s * 0.3, -0.3, "#7fb84e", 0.5);
@@ -627,7 +627,7 @@ function drawTree(ctx, view, x, y, s, type, seed) {
       ctx.beginPath();
       ctx.moveTo(x0, ty); ctx.lineTo(0, ty - 52); ctx.lineTo(x1, ty);
       ctx.quadraticCurveTo(0, ty + 14, x0, ty); ctx.closePath(); ctx.fill();
-      ctx.strokeStyle = "rgba(10,34,20,0.65)"; ctx.lineWidth = 4; ctx.stroke();
+      ctx.strokeStyle = "rgba(10,34,20,0.85)"; ctx.lineWidth = 6.5; ctx.stroke();
       ctx.strokeStyle = "rgba(140,200,120,0.55)"; ctx.lineWidth = 4;
       ctx.beginPath(); ctx.moveTo(x0 + 8, ty - 4); ctx.lineTo(-4, ty - 44); ctx.stroke();
     });
@@ -640,7 +640,7 @@ function drawTree(ctx, view, x, y, s, type, seed) {
       .forEach(([lx, ly, lrx, lry], i) => {
         ctx.fillStyle = ["#24543a", "#2e6e4e", "#35705e", "#1e4d33"][i];
         ctx.beginPath(); ctx.ellipse(lx, ly, lrx, lry, -0.04, 0, 7); ctx.fill();
-        ctx.strokeStyle = "rgba(10,34,20,0.65)"; ctx.lineWidth = 4; ctx.stroke();
+        ctx.strokeStyle = "rgba(10,34,20,0.85)"; ctx.lineWidth = 6.5; ctx.stroke();
       });
     ctx.fillStyle = "rgba(156,203,98,0.8)";
     ctx.beginPath(); ctx.ellipse(-26, -130, 34, 15, -0.12, 0, 7); ctx.fill();
@@ -672,7 +672,7 @@ function drawTree(ctx, view, x, y, s, type, seed) {
     lobes.forEach(([lx, ly, lr], i) => {
       ctx.fillStyle = ["#24543a", "#2e6e4e", "#35705e", "#1e4d33"][i % 4];
       ctx.beginPath(); ctx.ellipse(lx, ly, lr, lr * 0.8, 0, 0, 7); ctx.fill();
-      ctx.strokeStyle = "rgba(10,34,20,0.60)"; ctx.lineWidth = 4; ctx.stroke();
+      ctx.strokeStyle = "rgba(10,34,20,0.85)"; ctx.lineWidth = 6.5; ctx.stroke();
     });
     ctx.fillStyle = "rgba(156,203,98,0.75)";
     ctx.beginPath(); ctx.ellipse(-22, -146, 30, 16, -0.35, 0, 7); ctx.fill();
@@ -684,12 +684,12 @@ function drawTree(ctx, view, x, y, s, type, seed) {
     ctx.beginPath(); ctx.ellipse(34, -98, 36, 21, 0, 0.3, Math.PI - 0.3); ctx.stroke();
     // leaf marks inside the crown: small light/dark arcs
     const lr2 = rng(seed * 7 + 3);
-    for (let j = 0; j < 18; j++) {
+    for (let j = 0; j < 8; j++) {
       const lx = (lr2() - 0.5) * 130, ly = -92 - lr2() * 74;
       ctx.strokeStyle = j % 2 ? "rgba(190,236,150,0.92)" : "rgba(8,32,20,0.88)";
-      ctx.lineWidth = 4; ctx.lineCap = "round";
+      ctx.lineWidth = 5.5; ctx.lineCap = "round";
       ctx.beginPath();
-      ctx.ellipse(lx, ly, 10 + lr2() * 9, 6 + lr2() * 5, -0.4, 0.2, Math.PI - 0.2);
+      ctx.ellipse(lx, ly, 17 + lr2() * 13, 10 + lr2() * 8, -0.4, 0.2, Math.PI - 0.2);
       ctx.stroke();
     }
     ctx.fillStyle = "rgba(190,224,140,0.8)";
@@ -774,6 +774,7 @@ function drawForeground(ctx, state) {
   lobes.forEach(([x, y, rx, ry], i) => {
     ctx.fillStyle = ["#173d26", "#1e4d33", "#24543a", "#1c4630", "#2e6e4e"][i];
     ctx.beginPath(); ctx.ellipse(x, y, rx, ry, -0.12, 0, 7); ctx.fill();
+    ctx.strokeStyle = "rgba(8,30,18,0.9)"; ctx.lineWidth = 6; ctx.stroke();
   });
   ctx.fillStyle = "rgba(126,184,92,0.55)";
   ctx.beginPath(); ctx.ellipse(84, 292, 52, 22, -0.25, 0, 7); ctx.fill();
@@ -785,8 +786,8 @@ function drawForeground(ctx, state) {
       ctx.beginPath(); ctx.ellipse(x, y, s, s * 0.6, -0.3, 0, 7); ctx.fill();
     });
   const fg = rng(4242);
-  for (let i = 0; i < 30; i++) {
-    const x = -10 + fg() * 215, y = 262 + fg() * 190, s = 13 + fg() * 22;
+  for (let i = 0; i < 14; i++) {
+    const x = -10 + fg() * 215, y = 262 + fg() * 190, s = 24 + fg() * 32;
     ctx.fillStyle = ["#173d26", "#24543a", "#2e6e4e", "#35705e"][Math.floor(fg() * 4)];
     ctx.beginPath(); ctx.ellipse(x, y, s, s * 0.66, fg() * 0.6 - 0.3, 0, 7); ctx.fill();
     ctx.strokeStyle = "rgba(8,30,18,0.6)"; ctx.lineWidth = 3; ctx.stroke();

@@ -244,12 +244,12 @@ export function drawMapBoard(ctx, state, x, y, w, h) {
     ctx.fillStyle = "#33261a";
     ctx.fillText(text, lx, ly);
   };
-  boardLabel("River Gate", mx(STATIONS[0].x) + 18, my(STATIONS[0].y) + 6);
-  boardLabel("Weigh Shed", mx(STATIONS[4].x) - 132, my(STATIONS[4].y) + 42);
+  boardLabel("River Gate", mx(STATIONS[0].x) + 26, my(STATIONS[0].y) + 30);
+  boardLabel("Weigh Shed", mx(STATIONS[4].x) - 140, my(STATIONS[4].y) + 34);
   boardLabel("Summit Tea House", mx(STATIONS[11].x) - 196, my(STATIONS[11].y) - 26);
   // three pictured leg prices along the bottom of the board,
   // short names sized to fit their pills with no clipping
-  ctx.font = "bold 15px Arial";
+  ctx.font = "bold 13px Arial";
   const picks = [
     { label: "Drying", leg: LEGS[4] },
     { label: "Cloud", leg: LEGS[6] },

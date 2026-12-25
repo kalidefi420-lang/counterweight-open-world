@@ -98,22 +98,14 @@ export function drawStation(ctx, state, view, st) {
   ctx.strokeStyle = "rgba(80,54,32,0.92)"; ctx.lineWidth = 4.6;
   line(ctx, -62, -28, 62, -28);
   line(ctx, -62, -12, 62, -12);
-  // scalloped tile rows following the roof slope
-  ctx.strokeStyle = "rgba(62,18,10,0.92)"; ctx.lineWidth = 4.2;
-  for (let rowI = 0; rowI < 3; rowI++) {
-    const ry = -52 - rowI * 15;
-    const half = 74 - rowI * 15;
-    for (let tx = -half; tx < half; tx += 17) {
-      ctx.beginPath();
-      ctx.ellipse(tx + 8, ry, 9, 6, 0, 0.15, Math.PI - 0.15);
-      ctx.stroke();
-    }
-  }
-  ctx.strokeStyle = "#5f1f12"; ctx.lineWidth = 7;
+  // one broad eave shadow band, no scallop stamp rows
+  ctx.strokeStyle = "rgba(62,18,10,0.85)"; ctx.lineWidth = 9;
+  line(ctx, -78, -50, 78, -50);
+  ctx.strokeStyle = "#5f1f12"; ctx.lineWidth = 9;
   ctx.beginPath();
   ctx.moveTo(-86, -42); ctx.lineTo(-38, -92); ctx.lineTo(38, -92); ctx.lineTo(86, -42);
   ctx.stroke();
-  ctx.strokeStyle = "rgba(74,52,32,0.9)"; ctx.lineWidth = 5;
+  ctx.strokeStyle = "rgba(74,52,32,0.95)"; ctx.lineWidth = 7;
   ctx.strokeRect(-62, -44, 124, 54);
   ctx.fillStyle = "#f2e4c4";
   ctx.fillRect(-88, -46, 176, 8);
