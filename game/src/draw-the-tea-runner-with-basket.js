@@ -34,9 +34,12 @@ export function drawRunner(ctx, x, feetY, height, opts = {}) {
   ctx.beginPath();
   ctx.moveTo(-58, -138); ctx.lineTo(-22, -138); ctx.lineTo(-27, -82); ctx.lineTo(-52, -82);
   ctx.closePath(); ctx.fill();
-  ctx.strokeStyle = "#7d5327"; ctx.lineWidth = 4;
+  ctx.strokeStyle = "#5f3d1c"; ctx.lineWidth = 4.5;
   [-50, -40, -30].forEach((bx) => {
     ctx.beginPath(); ctx.moveTo(bx, -138); ctx.lineTo(bx + 3, -84); ctx.stroke();
+  });
+  [-122, -104].forEach((by) => {
+    ctx.beginPath(); ctx.moveTo(-56, by); ctx.lineTo(-24, by); ctx.stroke();
   });
   ctx.fillStyle = "#4c8a42";
   ctx.beginPath(); ctx.ellipse(-40, -141, 21, 10, 0, 0, 7); ctx.fill();
@@ -47,6 +50,9 @@ export function drawRunner(ctx, x, feetY, height, opts = {}) {
   ctx.beginPath();
   ctx.moveTo(-24, -142); ctx.lineTo(24, -142); ctx.lineTo(30, -70); ctx.lineTo(-28, -70);
   ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = "rgba(10,34,20,0.9)"; ctx.lineWidth = 4.5; ctx.stroke();
+  ctx.strokeStyle = "rgba(150,220,160,0.8)"; ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.moveTo(-20, -138); ctx.lineTo(-24, -76); ctx.stroke();
   ctx.fillStyle = "#f2e4c4";
   ctx.beginPath();
   ctx.moveTo(-9, -142); ctx.lineTo(11, -142); ctx.lineTo(1, -112);
@@ -93,10 +99,13 @@ export function drawRunner(ctx, x, feetY, height, opts = {}) {
   // straw hat brim over the hair
   ctx.fillStyle = "#d9b96a";
   ctx.beginPath(); ctx.ellipse(1, -172, 27, 6.5, -0.06, 0, 7); ctx.fill();
-  ctx.beginPath(); ctx.ellipse(1, -176, 15, 8, 0, Math.PI, 0); ctx.fill();
-  // red scarf
+  ctx.strokeStyle = "#8a6a2e"; ctx.lineWidth = 3.5; ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(1, -176, 15, 8, 0, Math.PI, 0); ctx.fill(); ctx.stroke();
+  // red scarf with cream stripe
   ctx.fillStyle = "#c62f22";
   ctx.fillRect(-13, -146, 30, 10);
+  ctx.fillStyle = "#fff3d0";
+  ctx.fillRect(-13, -141, 30, 3);
   ctx.beginPath();
   ctx.moveTo(-12, -142);
   ctx.quadraticCurveTo(-42, -136, -56, -118);

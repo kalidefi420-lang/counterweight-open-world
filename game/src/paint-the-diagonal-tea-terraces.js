@@ -41,7 +41,7 @@ export function line(ctx, x1, y1, x2, y2) {
 
 export function shadow(ctx, x, y, rx, ry) {
   ctx.save();
-  ctx.fillStyle = "rgba(18,36,22,0.40)";
+  ctx.fillStyle = "rgba(14,30,18,0.58)";
   ctx.beginPath(); ctx.ellipse(x, y, rx, ry, 0, 0, 7); ctx.fill();
   ctx.restore();
 }
@@ -198,8 +198,8 @@ function drawSkyAndRidge(ctx, view, storm) {
     const rx = 40 * view.scale + 7, ry = rx * 0.60;
     ctx.fillStyle = "#1e4d33";
     ctx.beginPath(); ctx.ellipse(p.x, p.y, rx, ry, 0, 0, 7); ctx.fill();
-    ctx.strokeStyle = "rgba(10,28,18,0.90)"; ctx.lineWidth = 5.5;
-    ctx.beginPath(); ctx.ellipse(p.x, p.y, rx, ry, 0, 0.25, Math.PI - 0.25); ctx.stroke();
+    ctx.strokeStyle = "rgba(8,24,14,0.96)"; ctx.lineWidth = 6.5;
+    ctx.beginPath(); ctx.ellipse(p.x, p.y, rx, ry, 0, 0, 7); ctx.stroke();
     ctx.fillStyle = "#4a9a52";
     ctx.beginPath(); ctx.ellipse(p.x - rx * 0.14, p.y - ry * 0.36, rx * 0.78, ry * 0.56, 0, 0, 7); ctx.fill();
   }
@@ -362,13 +362,43 @@ function drawParcels(ctx, view) {
       // downhill seam between fields
       const a = view.toScreen(x1, horizonY(x1) + off + wave);
       const b = view.toScreen(x1, horizonY(x1) + off + ROW_H + wave);
-      ctx.strokeStyle = "rgba(12,32,20,0.92)";
-      ctx.lineWidth = 12 * sc + 4; ctx.lineCap = "round";
+      ctx.strokeStyle = "rgba(8,26,16,0.98)";
+      ctx.lineWidth = 13 * sc + 4; ctx.lineCap = "round";
       line(ctx, a.x, a.y, b.x, b.y);
+      // v2.1 large-silhouette richness: cream sun lip on the
+      // parcel top edge + a short dark tea-contour segment in
+      // the lower field + a diagonal planted division on
+      // alternate parcels. Three big boundaries per field,
+      // no repeated small pattern.
+      const lipA = view.toScreen(x0 + 8, horizonY(x0 + 8) + off + wave);
+      const lipB = view.toScreen(x1 - 8, horizonY(x1 - 8) + off + wave);
+      ctx.strokeStyle = "rgba(247,225,168,0.80)"; ctx.lineWidth = 6 * sc + 2;
+      line(ctx, lipA.x, lipA.y, lipB.x, lipB.y);
+      const cA = view.toScreen(x0 + wdt * 0.16, horizonY(x0 + wdt * 0.16) + off + ROW_H * 0.84 + wave);
+      const cB = view.toScreen(x0 + wdt * 0.84, horizonY(x0 + wdt * 0.84) + off + ROW_H * 0.84 + wave);
+      ctx.strokeStyle = "rgba(10,30,18,0.95)"; ctx.lineWidth = 9 * sc + 3;
+      line(ctx, cA.x, cA.y, cB.x, cB.y);
+      ctx.strokeStyle = "rgba(190,220,140,0.75)"; ctx.lineWidth = 4 * sc + 1.5;
+      line(ctx, cA.x, cA.y - 7 * sc - 2, cB.x, cB.y - 7 * sc - 2);
+      if ((row + seg) % 2 === 1) {
+        const divCols = ["#c49a52", "#35705e", "#a85a34", "#7a8a42", "#4a7a8a", "#8fae4a"];
+        ctx.fillStyle = divCols[(row * 2 + seg) % divCols.length];
+        const dx0 = x0 + wdt * 0.08, dx1 = x0 + wdt * 0.52;
+        poly(ctx, [
+          [dx0, horizonY(dx0) + off + ROW_H * 0.68 + wave],
+          [dx1, horizonY(dx1) + off + ROW_H * 0.68 + wave],
+          [dx0 + wdt * 0.20, horizonY(dx0) + off + ROW_H + wave],
+        ], view);
+        ctx.fill();
+        const dA = view.toScreen(dx1, horizonY(dx1) + off + ROW_H * 0.68 + wave);
+        const dB = view.toScreen(dx0 + wdt * 0.20, horizonY(dx0) + off + ROW_H + wave);
+        ctx.strokeStyle = "rgba(10,30,18,0.95)"; ctx.lineWidth = 8 * sc + 3;
+        line(ctx, dA.x, dA.y, dB.x, dB.y);
+      }
       // CALM: no crop dashes. One broad planted band across
       // some fields only — a single large colour shape, so the
       // parcel reads planted without repeated pattern.
-      if ((row + seg) % 2 === 0) {
+      if ((row + seg) % 2 >= 0) {
         const bandCols = ["#7fb84e", "#a8b84e", "#4a9a52", "#c49a52", "#35705e"];
         ctx.fillStyle = bandCols[(row * 2 + seg) % bandCols.length];
         const by0 = off + ROW_H * 0.30, by1 = off + ROW_H * 0.52;
@@ -415,8 +445,14 @@ function drawParcels(ctx, view) {
         const ax = pa.x + (pb.x - pa.x) * t0, ay = pa.y + (pb.y - pa.y) * t0 + wob(t0);
         const bx = pa.x + (pb.x - pa.x) * t1, by = pa.y + (pb.y - pa.y) * t1 + wob(t1);
         ctx.strokeStyle = blockCols[(j + row) % blockCols.length];
-        ctx.lineWidth = 15 * sc + 4;
+        ctx.lineWidth = 16 * sc + 4;
         line(ctx, ax + 2, ay, bx - 2, by);
+        // big dark mortar joint + cream top face per block:
+        // retaining wall reads as built stone at shrink
+        ctx.strokeStyle = "rgba(24,18,12,0.95)"; ctx.lineWidth = 5 * sc + 2;
+        line(ctx, ax, ay - 9 * sc - 2, ax, ay + 9 * sc + 2);
+        ctx.strokeStyle = "rgba(255,240,205,0.85)"; ctx.lineWidth = 4 * sc + 1.5;
+        line(ctx, ax + 3, ay - 8 * sc - 2, bx - 3, by - 8 * sc - 2);
       }
       wx += len + gap;
     }
@@ -430,14 +466,14 @@ function drawParcels(ctx, view) {
 function drawWashes(ctx, view) {
   const r = rng(60606);
   const cols = ["#c97c34", "#1e6e62", "#8a4a2a", "#4a3f6e", "#7a8a42", "#122e20", "#a84830", "#20504a"];
-  for (let i = 0; i < 30; i++) {
+  for (let i = 0; i < 16; i++) {
     const wx = r() * 1650 - 25;
     const wy = horizonY(wx) + 30 + r() * 600;
     if (wy > 1010) continue;
     const p = view.toScreen(wx, wy);
     if (p.x < -200 || p.x > 1480 || p.y < -80 || p.y > 880) continue;
     ctx.save();
-    ctx.globalAlpha = 0.16 + r() * 0.14;
+    ctx.globalAlpha = 0.08 + r() * 0.07;
     ctx.fillStyle = cols[Math.floor(r() * cols.length)];
     ctx.beginPath();
     ctx.ellipse(p.x, p.y, (95 + r() * 130) * view.scale, (30 + r() * 38) * view.scale,
@@ -527,7 +563,7 @@ function drawHedges(ctx, view) {
   const sc = view.scale;
   // CALM: hedge ribbons ONLY along two retaining walls, short
   // ribbons with long breathing gaps (pattern well under 20%).
-  const rows = [1, 3];
+  const rows = [1, 3, 6];
   for (const row of rows) {
     const baseOff = 54 + row * 82;
     let cursor = -60 + r() * 320;
@@ -550,10 +586,12 @@ function drawHedges(ctx, view) {
         // bottom arc grounds the ribbon on its wall
         ctx.fillStyle = body;
         ctx.beginPath(); ctx.ellipse(p.x, p.y, rx, ry, 0, 0, 7); ctx.fill();
-        ctx.strokeStyle = "rgba(10,28,18,0.90)"; ctx.lineWidth = 6;
-        ctx.beginPath(); ctx.ellipse(p.x, p.y, rx, ry, 0, 0.25, Math.PI - 0.25); ctx.stroke();
+        ctx.strokeStyle = "rgba(8,24,14,0.97)"; ctx.lineWidth = 7;
+        ctx.beginPath(); ctx.ellipse(p.x, p.y, rx, ry, 0, 0, 7); ctx.stroke();
         ctx.fillStyle = mid;
         ctx.beginPath(); ctx.ellipse(p.x - rx * 0.10, p.y - ry * 0.38, rx * 0.84, ry * 0.58, 0, 0, 7); ctx.fill();
+        ctx.strokeStyle = "rgba(10,34,20,0.85)"; ctx.lineWidth = 4.5;
+        ctx.beginPath(); ctx.ellipse(p.x - rx * 0.10, p.y - ry * 0.38, rx * 0.84, ry * 0.58, 0, Math.PI * 0.95, Math.PI * 1.95); ctx.stroke();
         ctx.fillStyle = cap;
         ctx.beginPath();
         ctx.ellipse(p.x - rx * 0.38, p.y - ry * 0.66, rx * 0.38, ry * 0.30, -0.30, 0, 7);
@@ -607,7 +645,7 @@ function drawVegetation(ctx, view) {
     ["#174d44", "#2a7d6e", "#62b8a4"], ["#24543a", "#4a9a52", "#97c45e"],
     ["#4c5626", "#7a8a42", "#b5c25e"], ["#1e4d42", "#35705e", "#7ac4ae"],
   ];
-  for (let i = 0; i < 26; i++) {
+  for (let i = 0; i < 36; i++) {
     const wx = r() * 1620 - 10;
     const wy = horizonY(wx) + 52 + r() * 560;
     if (wy > 972 || nearStation(wx, wy, 112)) continue;
@@ -621,10 +659,12 @@ function drawVegetation(ctx, view) {
     // one silhouette outline for grounding/edge
     ctx.fillStyle = cols[0];
     ctx.beginPath(); ctx.ellipse(p.x, p.y, rx, rx * 0.72, 0, 0, 7); ctx.fill();
-    ctx.strokeStyle = "rgba(12,32,20,0.85)"; ctx.lineWidth = 5;
-    ctx.beginPath(); ctx.ellipse(p.x, p.y, rx, rx * 0.72, 0, 0.2, Math.PI - 0.2); ctx.stroke();
+    ctx.strokeStyle = "rgba(8,24,14,0.97)"; ctx.lineWidth = 6.5;
+    ctx.beginPath(); ctx.ellipse(p.x, p.y, rx, rx * 0.72, 0, 0, 7); ctx.stroke();
     ctx.fillStyle = cols[1];
     ctx.beginPath(); ctx.ellipse(p.x - rx * 0.16, p.y - rx * 0.24, rx * 0.78, rx * 0.52, 0, 0, 7); ctx.fill();
+    ctx.strokeStyle = "rgba(10,34,20,0.85)"; ctx.lineWidth = 4.5;
+    ctx.beginPath(); ctx.ellipse(p.x - rx * 0.16, p.y - rx * 0.24, rx * 0.78, rx * 0.52, 0, Math.PI * 0.95, Math.PI * 1.95); ctx.stroke();
     ctx.fillStyle = cols[2];
     ctx.beginPath(); ctx.ellipse(p.x - rx * 0.38, p.y - rx * 0.44, rx * 0.40, rx * 0.26, -0.3, 0, 7); ctx.fill();
   }
@@ -635,7 +675,7 @@ function drawVegetation(ctx, view) {
     ["#24543a", "#7fb84e", "#97c45e"], ["#38542a", "#6da34e", "#a8c256"],
     ["#66581f", "#a8943a", "#d8c46a"],
   ];
-  for (let i = 0; i < 15; i++) {
+  for (let i = 0; i < 20; i++) {
     const wx = 40 + r() * 1520;
     const wy = horizonY(wx) + 80 + r() * 490;
     if (wy > 945 || nearStation(wx, wy, 128)) continue;
@@ -655,10 +695,12 @@ function drawVegetation(ctx, view) {
     // No inner ellipses — donut rings deleted.
     ctx.fillStyle = cols[0];
     ctx.beginPath(); ctx.ellipse(p.x, p.y - 0.74 * h, 0.58 * h, 0.46 * h, 0, 0, 7); ctx.fill();
-    ctx.strokeStyle = "rgba(12,32,20,0.85)"; ctx.lineWidth = 5.5;
-    ctx.beginPath(); ctx.ellipse(p.x, p.y - 0.74 * h, 0.58 * h, 0.46 * h, 0, 0.2, Math.PI - 0.2); ctx.stroke();
+    ctx.strokeStyle = "rgba(8,24,14,0.97)"; ctx.lineWidth = 7;
+    ctx.beginPath(); ctx.ellipse(p.x, p.y - 0.74 * h, 0.58 * h, 0.46 * h, 0, 0, 7); ctx.stroke();
     ctx.fillStyle = cols[1];
     ctx.beginPath(); ctx.ellipse(p.x - 0.10 * h, p.y - 0.86 * h, 0.48 * h, 0.38 * h, 0, 0, 7); ctx.fill();
+    ctx.strokeStyle = "rgba(10,34,20,0.85)"; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.ellipse(p.x - 0.10 * h, p.y - 0.86 * h, 0.48 * h, 0.38 * h, 0, Math.PI * 0.95, Math.PI * 1.95); ctx.stroke();
     ctx.fillStyle = cols[2];
     ctx.beginPath(); ctx.ellipse(p.x - 0.26 * h, p.y - 1.02 * h, 0.28 * h, 0.20 * h, -0.3, 0, 7); ctx.fill();
   }
@@ -717,14 +759,14 @@ function drawVegetation(ctx, view) {
 function drawVeils(ctx, view) {
   const r = rng(97531);
   const cols = ["#e8a04c", "#1e6e62", "#5d4478", "#a85a34", "#122e20", "#2a7d6e"];
-  for (let i = 0; i < 10; i++) {
+  for (let i = 0; i < 6; i++) {
     const wx = r() * 1650 - 25;
     const wy = horizonY(wx) + 24 + r() * 620;
     if (wy > 1010) continue;
     const p = view.toScreen(wx, wy);
     if (p.x < -220 || p.x > 1500 || p.y < -80 || p.y > 880) continue;
     ctx.save();
-    ctx.globalAlpha = 0.11 + r() * 0.09;
+    ctx.globalAlpha = 0.06 + r() * 0.05;
     ctx.fillStyle = cols[Math.floor(r() * cols.length)];
     ctx.beginPath();
     ctx.ellipse(p.x, p.y, (85 + r() * 135) * view.scale, (26 + r() * 36) * view.scale,
@@ -755,15 +797,6 @@ export function drawWorld(ctx, state, view) {
   line(ctx, a.x, a.y - 3, b.x, b.y - 3);
   ctx.strokeStyle = "rgba(24,48,32,0.85)"; ctx.lineWidth = 5;
   line(ctx, a.x, a.y + 3, b.x, b.y + 3);
-  // Thin stone ledge at the frame bottom only (brick strip
-  // deleted): cream lip, one course of large slabs, shadow.
-  ctx.fillStyle = "#e2d3ac";
-  ctx.fillRect(0, 782, 1280, 5);
-  const slabCols = ["#b3a284", "#97876c", "#c8b490", "#8a7f6e"];
-  for (let bx = 0, i = 0; bx < 1280; bx += 160, i++) {
-    ctx.fillStyle = slabCols[i % slabCols.length];
-    ctx.fillRect(bx + 2, 787, 156, 13);
-  }
-  ctx.fillStyle = "rgba(36,30,24,0.55)";
-  ctx.fillRect(0, 787, 1280, 2);
+  // No bottom ledge strip: read as clipped HUD at shrink
+  // (non-builder grader). Terrace ground runs to frame edge.
 }

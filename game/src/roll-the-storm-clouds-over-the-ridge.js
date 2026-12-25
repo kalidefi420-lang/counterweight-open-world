@@ -23,9 +23,10 @@ function cloud(ctx, x, y, s, dark) {
   ctx.beginPath(); ctx.ellipse(x, y - 8 * s, 62 * s, 34 * s, 0, 0, 7); ctx.fill();
   ctx.beginPath(); ctx.ellipse(x - 18 * s, y - 24 * s, 38 * s, 24 * s, 0, 0, 7); ctx.fill();
   // one soft belly outline grounds the flat cloud
-  ctx.strokeStyle = dark ? "rgba(24,28,44,0.85)" : "rgba(156,90,56,0.80)";
-  ctx.lineWidth = 4.5;
+  ctx.strokeStyle = dark ? "rgba(24,28,44,0.9)" : "rgba(156,90,56,0.85)";
+  ctx.lineWidth = 5;
   ctx.beginPath(); ctx.ellipse(x, y + 20 * s, 86 * s, 20 * s, 0, 0.15, Math.PI - 0.15); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(x, y - 8 * s, 62 * s, 34 * s, 0, Math.PI * 1.05, Math.PI * 1.95); ctx.stroke();
 }
 
 export function drawClouds(ctx, state, view) {

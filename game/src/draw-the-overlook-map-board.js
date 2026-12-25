@@ -56,6 +56,7 @@ export function drawMapBoard(ctx, state, x, y, w, h) {
       else ctx.lineTo(x + w * fx, y + h * fy);
     });
     ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = "rgba(36,28,56,0.9)"; ctx.lineWidth = 4; ctx.stroke();
   }
   // five broad terrace bands below the sky diagonal, each cut
   // into two fields of contrasting colour
@@ -89,8 +90,13 @@ export function drawMapBoard(ctx, state, x, y, w, h) {
       ctx.lineTo(x + w * fx0, y + h * (t0 + BH));
       ctx.closePath(); ctx.fill();
     }
-    // segmented cream stone wall along the band lip
-    ctx.strokeStyle = "#e2d3ac"; ctx.lineWidth = 6; ctx.lineCap = "butt";
+    // dark contour under the lip, then segmented cream wall
+    ctx.strokeStyle = "rgba(12,30,18,0.92)"; ctx.lineWidth = 7; ctx.lineCap = "butt";
+    ctx.beginPath();
+    ctx.moveTo(x + 4, y + h * (topL + BH) + 5);
+    ctx.lineTo(x + w - 4, y + h * (topR + BH) + 5);
+    ctx.stroke();
+    ctx.strokeStyle = "#e2d3ac"; ctx.lineWidth = 6;
     ctx.setLineDash([70, 26]);
     ctx.beginPath();
     ctx.moveTo(x + 4, y + h * (topL + BH));
@@ -111,6 +117,7 @@ export function drawMapBoard(ctx, state, x, y, w, h) {
   for (const [fx, fy] of [[0.18, 0.62], [0.68, 0.52], [0.86, 0.74]]) {
     ctx.fillStyle = "#1c4630";
     ctx.beginPath(); ctx.ellipse(x + w * fx, y + h * fy, 34, 26, 0, 0, 7); ctx.fill();
+    ctx.strokeStyle = "rgba(8,24,14,0.95)"; ctx.lineWidth = 5; ctx.stroke();
     ctx.fillStyle = "#4a9a52";
     ctx.beginPath(); ctx.ellipse(x + w * fx - 8, y + h * fy - 10, 26, 18, 0, 0, 7); ctx.fill();
     ctx.fillStyle = "#97c45e";

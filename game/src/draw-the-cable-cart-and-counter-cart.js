@@ -24,6 +24,12 @@ export function drawChest(ctx, x, y, w, h, tone = 0, ghost = false) {
   ctx.strokeRect(x, y, w, h);
   ctx.fillStyle = ghost ? "#b8a888" : "#6e4a2a";
   ctx.fillRect(x, y + h * 0.42, w, 7);
+  // v2.1 timber plank seams + lit top edge on every chest
+  ctx.strokeStyle = ghost ? "rgba(46,66,102,0.75)" : "rgba(78,53,32,0.80)"; ctx.lineWidth = 3.5;
+  line(ctx, x + w * 0.25, y + 3, x + w * 0.25, y + h - 3);
+  line(ctx, x + w * 0.75, y + 3, x + w * 0.75, y + h - 3);
+  ctx.strokeStyle = "rgba(255,240,205,0.85)"; ctx.lineWidth = 3.5;
+  line(ctx, x + 3, y + 4, x + w - 3, y + 4);
   ctx.strokeStyle = ghost ? "rgba(46,66,102,0.80)" : "rgba(78,53,32,0.85)"; ctx.lineWidth = 4;
   line(ctx, x + 3, y + h - 3, x + w - 3, y + 3);
   line(ctx, x + 3, y + 3, x + w - 3, y + h - 3);

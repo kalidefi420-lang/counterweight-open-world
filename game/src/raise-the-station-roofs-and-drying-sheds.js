@@ -82,6 +82,15 @@ export function drawStation(ctx, state, view, st) {
   }
   ctx.strokeStyle = "rgba(255,205,160,0.55)"; ctx.lineWidth = 5;
   line(ctx, -52, -60, 52, -60);
+  // v2.1 four large tile ribs down each roof slope + two
+  // stone courses on the wall: built detail at shrink scale
+  ctx.strokeStyle = "rgba(70,22,12,0.75)"; ctx.lineWidth = 5;
+  for (const rx of [-58, -30, 30, 58]) {
+    line(ctx, rx * 0.52, -90, rx, -44);
+  }
+  ctx.strokeStyle = "rgba(90,64,40,0.65)"; ctx.lineWidth = 4;
+  line(ctx, -62, -28, 62, -28);
+  line(ctx, -62, -12, 62, -12);
   ctx.strokeStyle = "#5f1f12"; ctx.lineWidth = 7;
   ctx.beginPath();
   ctx.moveTo(-86, -42); ctx.lineTo(-38, -92); ctx.lineTo(38, -92); ctx.lineTo(86, -42);

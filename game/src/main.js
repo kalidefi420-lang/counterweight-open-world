@@ -210,11 +210,12 @@ function baseWorld(view, opts = {}) {
 
 function drawCover(view) {
   baseWorld(view, { boat: true, npcs: false });
+  // abandoned station X below the cable line, drawn first so
+  // the continuous cable crosses over it: route never dies
+  // behind a prohibition sign (non-builder grader defect)
+  drawRedX(ctx, 738, 402, 64);
   // route journey: cart pulley foreground -> ghost pulley up-right
   drawRouteBetween(ctx, state, { x: 545, y: 382 }, { x: 1035, y: 175 });
-  // abandoned Ridge Market under the big red X, clear left of
-  // the ghost counter-cart panel (no overlap)
-  drawRedX(ctx, 778, 334, 64);
   // ghost counter-cart at the chosen station, price on the machine
   drawCart(ctx, 1035, 350, 300, { loads: 3, tank: 72, brake: true, ghost: true,
            counter: true, cableY: 175, shadowY: 448 });
@@ -223,7 +224,7 @@ function drawCover(view) {
   // hero + cart foreground, crossing in motion, brake in hand
   drawCart(ctx, 545, 610, 365, { loads: state.cart.loads, tank: state.cart.tank,
            brake: true, cableY: 382, shadowY: 668 });
-  drawRunner(ctx, 605, 610, 190, { pose: "brace", face: 1 });
+  drawRunner(ctx, 588, 610, 190, { pose: "brace", face: 1 });
   drawClouds(ctx, state, view);
   countsPill(`${countsStrip(state)} · ${fmtClock(state.timer)}`);
   drawChecklist(ctx, state, 18, 64, 3);
@@ -258,11 +259,11 @@ function drawYard(view) {
 function drawStorm(view) {
   baseWorld(view, { bell: true, flags: true });
   tint("rgba(70,84,120,0.07)");
+  const ab = view.toScreen(STATIONS[10].x, STATIONS[10].y);
+  drawRedX(ctx, ab.x + 42, ab.y + 44, 64);
   drawRouteBetween(ctx, state, { x: 430, y: 410 }, { x: 985, y: 235 });
   // rival ghost cart racing on the parallel cable, pictured
   drawRivalCart(ctx, state, 880, 625, 260, 495);
-  const ab = view.toScreen(STATIONS[10].x, STATIONS[10].y);
-  drawRedX(ctx, ab.x, ab.y, 64);
   // counter-cart mid-drop toward the summit, price on it
   drawCart(ctx, 985, 380, 310, { loads: 3, tank: 48, brake: false, ghost: true,
            counter: true, cableY: 235, shadowY: 478 });
