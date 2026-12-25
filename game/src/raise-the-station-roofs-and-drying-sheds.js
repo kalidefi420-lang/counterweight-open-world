@@ -1,7 +1,4 @@
 // Twelve station buildings, each a real place: stone platform,
-// timber walls, big red tiled roof, warm window, and a regional
-// prop — boat posts on the river, drying racks mid-hill, market
-// awning and storm shutters on the ridge. Reconnected stations
 // fly a green banner; the chosen station gets a gold ring.
 import { STATIONS } from "./name-twelve-stations-on-the-atlas.js";
 import { shadow, line, rng } from "./paint-the-diagonal-tea-terraces.js";
@@ -20,12 +17,10 @@ export function drawStation(ctx, state, view, st) {
   ctx.save();
   ctx.translate(p.x, p.y);
   // twelve places, not twelve stamps: size, facing and roof
-  // pitch vary by station so the village reads hand-built
   const sizeVar = [0.86, 0.98, 0.9, 1.04, 1.08, 0.94, 0.88, 1.0, 1.06, 0.96, 1.02, 1.12][st.id];
   const flip = st.id % 3 === 1 ? -1 : 1;
   ctx.scale(u * 0.9 * sizeVar * flip, u * 0.9 * sizeVar);
   // stone platform: big alternating cream/grey/tan blocks with
-  // dark gaps — a built terrace edge, readable at shrink
   ctx.fillStyle = "#6e6250";
   ctx.beginPath();
   ctx.moveTo(-108, 38); ctx.lineTo(108, 38); ctx.lineTo(90, 12); ctx.lineTo(-90, 12);
@@ -34,6 +29,8 @@ export function drawStation(ctx, state, view, st) {
   for (let i = 0; i < 3; i++) {
     ctx.fillStyle = blockCols[(i + st.id) % 4];
     ctx.fillRect(-102 + i * 68, 18, 64, 17);
+    ctx.strokeStyle = "rgba(52,42,30,0.92)"; ctx.lineWidth = 3.4;
+    ctx.strokeRect(-102 + i * 68, 18, 64, 17);
   }
   ctx.fillStyle = "#f2e4c4";
   ctx.fillRect(-92, 6, 184, 10);
@@ -46,7 +43,6 @@ export function drawStation(ctx, state, view, st) {
   ctx.fillStyle = "#3c3f45";
   ctx.beginPath(); ctx.arc(58, -114, 8, 0, 7); ctx.fill();
   // walls: plaster tint varies by station (cream, peach, sage,
-  // stone-blue) with a shaded side wall — twelve real places,
   // not twelve copies
   const wallCols = ["#e8d8b4", "#e0a878", "#a8c48a", "#8fb4c8", "#e8c0a0", "#c8b494", "#d8a8b8", "#9cc8b0"];
   ctx.fillStyle = wallCols[st.id % wallCols.length];
@@ -81,17 +77,15 @@ export function drawStation(ctx, state, view, st) {
   ctx.moveTo(0, -92); ctx.lineTo(38, -92); ctx.lineTo(86, -42); ctx.lineTo(30, -42);
   ctx.closePath(); ctx.fill();
   // CALM roof: two broad tile bands only, no vertical tile
-  // striping — large red silhouette reads at shrink.
-  ctx.strokeStyle = "rgba(70,22,12,0.80)"; ctx.lineWidth = 6;
+  ctx.strokeStyle = "rgba(56,16,8,0.92)"; ctx.lineWidth = 6.6;
   for (let i = 1; i <= 2; i++) {
     const y = -42 - i * 17, inset = i * 17;
     line(ctx, -86 + inset, y, 86 - inset, y);
   }
-  ctx.strokeStyle = "rgba(255,205,160,0.55)"; ctx.lineWidth = 5;
+  ctx.strokeStyle = "rgba(255,214,170,0.72)"; ctx.lineWidth = 5.4;
   line(ctx, -52, -60, 52, -60);
   // v2.1 four large tile ribs down each roof slope + two
-  // stone courses on the wall: built detail at shrink scale
-  ctx.strokeStyle = "rgba(70,22,12,0.75)"; ctx.lineWidth = 5;
+  ctx.strokeStyle = "rgba(56,16,8,0.90)"; ctx.lineWidth = 5.6;
   for (const rx of [-58, -30, 30, 58]) {
     line(ctx, rx * 0.52, -90, rx, -44);
   }
@@ -101,11 +95,11 @@ export function drawStation(ctx, state, view, st) {
   // one broad eave shadow band, no scallop stamp rows
   ctx.strokeStyle = "rgba(62,18,10,0.85)"; ctx.lineWidth = 9;
   line(ctx, -78, -50, 78, -50);
-  ctx.strokeStyle = "#5f1f12"; ctx.lineWidth = 9;
+  ctx.strokeStyle = "#4a170c"; ctx.lineWidth = 10;
   ctx.beginPath();
   ctx.moveTo(-86, -42); ctx.lineTo(-38, -92); ctx.lineTo(38, -92); ctx.lineTo(86, -42);
   ctx.stroke();
-  ctx.strokeStyle = "rgba(74,52,32,0.95)"; ctx.lineWidth = 7;
+  ctx.strokeStyle = "rgba(58,40,24,0.97)"; ctx.lineWidth = 7.6;
   ctx.strokeRect(-62, -44, 124, 54);
   ctx.fillStyle = "#f2e4c4";
   ctx.fillRect(-88, -46, 176, 8);

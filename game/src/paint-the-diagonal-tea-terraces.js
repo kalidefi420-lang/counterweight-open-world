@@ -1,6 +1,4 @@
 // Adventure hillside, not a stripe board: dawn ridges, large
-// irregular tea fields broken by forest, village earth, meadow,
-// rock and stream. Clustered groves, four tree silhouettes, a
 // foreground tree framing the crossing. Edge from big shapes.
 import { STATIONS } from "./name-twelve-stations-on-the-atlas.js";
 
@@ -58,7 +56,6 @@ export function labelTag(ctx, x, y, text, fill = "rgba(255,248,230,0.96)", ink =
 export function horizonY(wx) { return 478 - wx * 0.29; }
 
 // Smooth closed blob through world points (midpoint quadratics),
-// so field and forest edges curve like land, not graph paper.
 function blob(ctx, view, pts) {
   const p = pts.map(([x, y]) => view.toScreen(x, y));
   const n = p.length;
@@ -89,8 +86,14 @@ function ell(ctx, view, x, y, rx, ry, rot, fill, alpha = 1, outline = false) {
   ctx.ellipse(p.x, p.y, rx * view.scale, ry * view.scale, rot, 0, 7);
   ctx.fill();
   if (outline) {
-    ctx.strokeStyle = "rgba(8,30,18,0.92)";
-    ctx.lineWidth = 7.4 * view.scale + 2.6; ctx.stroke();
+    ctx.strokeStyle = "rgba(5,22,13,0.96)";
+    ctx.lineWidth = 8.2 * view.scale + 2.8; ctx.stroke();
+    ctx.strokeStyle = "rgba(224,248,196,0.62)"; // sunlit crown rim
+    ctx.lineWidth = 3 * view.scale + 1.2;
+    ctx.beginPath();
+    ctx.ellipse(p.x - rx * view.scale * 0.14, p.y - ry * view.scale * 0.22,
+                rx * view.scale * 0.82, ry * view.scale * 0.78, rot, Math.PI * 0.95, Math.PI * 1.85);
+    ctx.stroke();
   }
   ctx.restore();
 }
@@ -103,12 +106,11 @@ function drawSky(ctx, storm) {
     g.addColorStop(0, "#454a68"); g.addColorStop(0.45, "#655f7c");
     g.addColorStop(0.8, "#94806e"); g.addColorStop(1, "#ac9078");
   } else {
-    g.addColorStop(0, "#46335f"); g.addColorStop(0.38, "#8a4f66");
-    g.addColorStop(0.72, "#cc6c3c"); g.addColorStop(1, "#eab05e");
+    g.addColorStop(0, "#513c6c"); g.addColorStop(0.38, "#9a5a70");
+    g.addColorStop(0.72, "#d67846"); g.addColorStop(1, "#f0b868");
   }
   ctx.fillStyle = g; ctx.fillRect(0, 0, 1280, 800);
   if (!dark) {
-    // low sun left with a broad glow the river answers below
     const sg = ctx.createRadialGradient(150, 318, 10, 150, 318, 260);
     sg.addColorStop(0, "rgba(255,226,150,0.95)");
     sg.addColorStop(0.25, "rgba(248,190,100,0.36)");
@@ -119,7 +121,6 @@ function drawSky(ctx, storm) {
     ctx.fillStyle = "#fff6d8";
     ctx.beginPath(); ctx.arc(150, 318, 32, 0, 7); ctx.fill();
   }
-  // far ridge with snow caps, hazier and paler than the hill
   const far = dark ? "#4c4664" : "#7a639e";
   ctx.fillStyle = far;
   ctx.beginPath();
@@ -147,16 +148,15 @@ function drawSky(ctx, storm) {
   ctx.beginPath();
   ctx.moveTo(960, 352); ctx.lineTo(1150, 252); ctx.lineTo(1280, 300);
   ctx.lineTo(1280, 420); ctx.lineTo(1080, 400); ctx.closePath(); ctx.fill();
-  // ridge facet shading + a distant pine line on the mid ridge
-  ctx.strokeStyle = dark ? "rgba(16,20,36,0.85)" : "rgba(44,32,76,0.85)";
-  ctx.lineWidth = 4; ctx.lineCap = "round";
+  ctx.strokeStyle = dark ? "rgba(12,16,30,0.92)" : "rgba(36,24,66,0.92)";
+  ctx.lineWidth = 6.6; ctx.lineCap = "round";
   [[240, 348, 300, 430], [470, 398, 540, 470], [720, 300, 790, 400],
    [960, 352, 1030, 430], [1150, 252, 1210, 360], [520, 196, 580, 300],
    [905, 150, 960, 260]].forEach(([x1, y1, x2, y2]) => line(ctx, x1, y1, x2, y2));
   ctx.fillStyle = dark ? "#2c3049" : "#46355f";
-  for (let x = 24; x < 1280; x += 48) {
+  for (let x = 24; x < 1280; x += 40) {
     const y = 452 - x * 0.115 + Math.sin(x * 0.02) * 9;
-    const s = 26 + ((x * 37) % 26);
+    const s = 34 + ((x * 37) % 30);
     ctx.beginPath();
     ctx.moveTo(x - s * 0.5, y); ctx.lineTo(x, y - s * 1.8); ctx.lineTo(x + s * 0.5, y);
     ctx.closePath(); ctx.fill();
@@ -165,7 +165,6 @@ function drawSky(ctx, storm) {
   ctx.fillStyle = dark ? "rgba(160,160,190,0.16)" : "rgba(255,214,160,0.30)";
   ctx.beginPath(); ctx.ellipse(640, 428, 760, 54, -0.06, 0, 7); ctx.fill();
   // distant ridge village: tiny roof silhouettes with lit
-  // windows on the mid ridge, depth behind the summit
   if (!dark) {
     [[812, 330], [862, 318], [918, 332], [668, 356], [716, 344]].forEach(([x, y], i) => {
       const s = 15 + (i % 3) * 4;
@@ -209,7 +208,7 @@ function bushCluster(ctx, view, x, y, s, seed) {
     ell(ctx, view, bx, by, br, br * 0.62, (r() - 0.5) * 0.5,
         cols[Math.floor(r() * cols.length)], 1, true);
     ell(ctx, view, bx - br * 0.25, by - br * 0.28, br * 0.55, br * 0.30,
-        -0.3, "#9ccb62", 0.55);
+        -0.3, "#a8d86e", 0.72);
   }
 }
 
@@ -232,27 +231,23 @@ function drawFields(ctx, view) {
       });
       ctx.fillStyle = row.cols[(seg * 2 + ri + Math.floor(r() * 2)) % row.cols.length];
       blob(ctx, view, [...top, ...bot]); ctx.fill();
-      // planted sub-sections: one diagonal division per field in
-      // a shifted tone, seam curved — richness as land parcels,
       // never repeated row striping
       const divT = 0.34 + r() * 0.3;
       const divTopX = x0 + wdt * divT, divBotX = x0 + wdt * (divT + 0.16);
-      ctx.fillStyle = (seg + ri) % 2 ? "rgba(255,226,150,0.20)" : "rgba(12,40,26,0.24)";
+      ctx.fillStyle = (seg + ri) % 2 ? "rgba(255,230,164,0.42)" : "rgba(8,32,19,0.42)";
       blob(ctx, view, [
         [divTopX, horizonY(divTopX) + row.off + wob(divT)],
         [x1, horizonY(x1) + row.off + wob(1)],
         [x1, horizonY(x1) + row.off + row.h + wob(1) * 0.7],
         [divBotX, horizonY(divBotX) + row.off + row.h + wob(divT + 0.16) * 0.7],
       ]); ctx.fill();
-      ctx.strokeStyle = "rgba(14,38,24,0.75)";
-      ctx.lineWidth = 6 * view.scale + 2; ctx.lineCap = "round";
+      ctx.strokeStyle = "rgba(8,30,18,0.88)";
+      ctx.lineWidth = 7 * view.scale + 2.4; ctx.lineCap = "round";
       curve(ctx, view, [
         [divTopX, horizonY(divTopX) + row.off + wob(divT)],
         [(divTopX + divBotX) / 2 + 18, horizonY(x0 + wdt / 2) + row.off + row.h * 0.52],
         [divBotX, horizonY(divBotX) + row.off + row.h + wob(divT + 0.16) * 0.7],
       ]); ctx.stroke();
-      // hedgerow of clustered tea bushes along some field feet:
-      // overlapping varied crowns, the terrace edge as planting
       if ((seg + ri) % 2 === 0) {
         const hr = rng(2200 + ri * 131 + seg * 17);
         const n = Math.max(3, Math.round(wdt / 96));
@@ -266,14 +261,9 @@ function drawFields(ctx, view) {
               -0.3, "#8fc45e", 0.6);
         }
       }
-      // dark land seam around the parcel so fields read as
-      // separate planted ground at shrink
       blob(ctx, view, [...top, ...bot]);
-      ctx.strokeStyle = "rgba(12,36,22,0.92)";
-      ctx.lineWidth = 8.6 * view.scale + 3; ctx.stroke();
-      // tea contour rows: clustered bushes following the field's
-      // own curve in broken runs — planted texture at land scale,
-      // rows bend and gap with each parcel, never uniform stripes
+      ctx.strokeStyle = "rgba(6,26,15,0.96)";
+      ctx.lineWidth = 8.2 * view.scale + 2.8; ctx.stroke();
       const tr = rng(3400 + ri * 271 + seg * 41);
       [0.34, 0.68].forEach((frac) => {
         if (tr() < 0.16) return;
@@ -291,26 +281,23 @@ function drawFields(ctx, view) {
               -0.3, "#9ccb62", 0.65);
         }
       });
-      // contour hatching in the field's shaded lower half:
-      // short curved strokes following the land, illustration
-      // detail that gives flat fields a worked surface
       const hr2 = rng(5200 + ri * 389 + seg * 53);
       ctx.lineCap = "round";
-      for (let j = 0; j < 15; j++) {
+      for (let j = 0; j < 21; j++) {
         const hx = x0 + wdt * (0.08 + hr2() * 0.84);
         const hy = horizonY(hx) + row.off + row.h * (0.52 + hr2() * 0.4);
         const hl = 48 + hr2() * 46;
         const p1 = view.toScreen(hx, hy), p2 = view.toScreen(hx + hl, hy - hl * 0.29);
         ctx.strokeStyle = j % 3 === 0
-          ? "rgba(228,248,182,0.62)" : "rgba(8,34,20,0.66)";
-        ctx.lineWidth = 4.6 * view.scale + 1.8;
+          ? "rgba(236,252,196,0.88)" : "rgba(4,24,13,0.90)";
+        ctx.lineWidth = 4.4 * view.scale + 1.6;
         ctx.beginPath(); ctx.moveTo(p1.x, p1.y);
         ctx.quadraticCurveTo((p1.x + p2.x) / 2, (p1.y + p2.y) / 2 - 5 * view.scale, p2.x, p2.y);
         ctx.stroke();
       }
       // sunlit lip along the top edge, shade under the bottom
-      ctx.strokeStyle = "rgba(255,238,190,0.42)";
-      ctx.lineWidth = 6 * view.scale + 2; ctx.lineCap = "round";
+      ctx.strokeStyle = "rgba(255,240,196,0.62)";
+      ctx.lineWidth = 6.6 * view.scale + 2.2; ctx.lineCap = "round";
       curve(ctx, view, top); ctx.stroke();
       ctx.strokeStyle = "rgba(10,30,18,0.34)";
       ctx.lineWidth = 11 * view.scale + 3;
@@ -329,11 +316,27 @@ function drawFields(ctx, view) {
       // contour arcs following the land, one or two per field
       if ((seg + ri) % 3 !== 2) {
         const cy = row.off + row.h * (0.42 + r() * 0.2);
-        ctx.strokeStyle = "rgba(12,40,24,0.92)";
-        ctx.lineWidth = 8.5 * view.scale + 3;
+        ctx.strokeStyle = "rgba(6,28,16,0.96)";
+        ctx.lineWidth = 8.0 * view.scale + 2.8;
         curve(ctx, view, [0.14, 0.5, 0.86].map((t) => {
           const x = x0 + wdt * t;
           return [x, horizonY(x) + cy + wob(t)];
+        }));
+        ctx.stroke();
+        // second terrace contour above, thinner, sunlit lip under it
+        const cy2 = cy - row.h * 0.30;
+        ctx.strokeStyle = "rgba(8,32,18,0.88)";
+        ctx.lineWidth = 5.4 * view.scale + 2.0;
+        curve(ctx, view, [0.10, 0.5, 0.90].map((t) => {
+          const x = x0 + wdt * t;
+          return [x, horizonY(x) + cy2 + wob(t)];
+        }));
+        ctx.stroke();
+        ctx.strokeStyle = "rgba(232,250,190,0.55)";
+        ctx.lineWidth = 3.4 * view.scale + 1.4;
+        curve(ctx, view, [0.10, 0.5, 0.90].map((t) => {
+          const x = x0 + wdt * t;
+          return [x, horizonY(x) + cy2 + 9 + wob(t)];
         }));
         ctx.stroke();
       }
@@ -366,8 +369,6 @@ function drawFields(ctx, view) {
 
 // ---------- land masses that break the bands ----------
 function drawLandMasses(ctx, view) {
-  // far treeline along the horizon: layered pine and round
-  // silhouettes so the pale far fields end in woodland depth,
   // not a straight clip line
   const tl = rng(808);
   for (let x = -120; x < 1780; x += 82 + tl() * 48) {
@@ -387,8 +388,6 @@ function drawLandMasses(ctx, view) {
       ell(ctx, view, x - s * 0.3, y - s * 0.78, s * 0.4, s * 0.26, -0.3, "#7fb84e", 0.55);
     }
   }
-  // flower and grass patches scattered through meadow and
-  // village earth: small warm colour at ground scale
   const fl = rng(6060);
   for (let i = 0; i < 14; i++) {
     const x = 60 + fl() * 1420;
@@ -408,8 +407,6 @@ function drawLandMasses(ctx, view) {
       ctx.fill();
     }
   }
-  // ground detail scattered over the whole hillside: grass
-  // tufts, stones and bushlets clustered by noise, so no field
   // corner sits empty and flat
   const gd = rng(11223);
   for (let i = 0; i < 84; i++) {
@@ -477,8 +474,6 @@ function drawLandMasses(ctx, view) {
   ctx.strokeStyle = "rgba(40,34,28,0.55)"; ctx.lineWidth = 4;
   curve(ctx, view, [[1280, 430], [1290, 560], [1260, 690]]); ctx.stroke();
   curve(ctx, view, [[1160, 590], [1300, 610], [1450, 560]]); ctx.stroke();
-  // stream falling from the summit side to the foreground:
-  // a bright ribbon cutting across every field band
   const stream = [[1620, 330], [1480, 500], [1310, 650], [1120, 800],
                   [920, 930], [720, 1040]];
   ctx.lineCap = "round"; ctx.lineJoin = "round";
@@ -526,8 +521,6 @@ function drawLandMasses(ctx, view) {
       ell(ctx, view, sx, sy, 17, 9, -0.45, "#cbb98e", 0.95, true);
     }
   }
-  // village outbuildings: small sheds, barrels, drying cloth —
-  // lived-in detail between the stations, each one different
   const sheds = [[268, 852, 74, "#a8432b"], [520, 806, 62, "#8f5a34"],
                  [812, 838, 84, "#9c3826"], [1050, 742, 66, "#b5442c"],
                  [1246, 806, 78, "#a85a34"]];
@@ -627,7 +620,7 @@ function drawTree(ctx, view, x, y, s, type, seed) {
       ctx.beginPath();
       ctx.moveTo(x0, ty); ctx.lineTo(0, ty - 52); ctx.lineTo(x1, ty);
       ctx.quadraticCurveTo(0, ty + 14, x0, ty); ctx.closePath(); ctx.fill();
-      ctx.strokeStyle = "rgba(10,34,20,0.85)"; ctx.lineWidth = 6.5; ctx.stroke();
+      ctx.strokeStyle = "rgba(4,20,11,0.97)"; ctx.lineWidth = 7.6; ctx.stroke();
       ctx.strokeStyle = "rgba(140,200,120,0.55)"; ctx.lineWidth = 4;
       ctx.beginPath(); ctx.moveTo(x0 + 8, ty - 4); ctx.lineTo(-4, ty - 44); ctx.stroke();
     });
@@ -640,7 +633,7 @@ function drawTree(ctx, view, x, y, s, type, seed) {
       .forEach(([lx, ly, lrx, lry], i) => {
         ctx.fillStyle = ["#24543a", "#2e6e4e", "#35705e", "#1e4d33"][i];
         ctx.beginPath(); ctx.ellipse(lx, ly, lrx, lry, -0.04, 0, 7); ctx.fill();
-        ctx.strokeStyle = "rgba(10,34,20,0.85)"; ctx.lineWidth = 6.5; ctx.stroke();
+        ctx.strokeStyle = "rgba(4,20,11,0.97)"; ctx.lineWidth = 7.6; ctx.stroke();
       });
     ctx.fillStyle = "rgba(156,203,98,0.8)";
     ctx.beginPath(); ctx.ellipse(-26, -130, 34, 15, -0.12, 0, 7); ctx.fill();
@@ -672,13 +665,11 @@ function drawTree(ctx, view, x, y, s, type, seed) {
     lobes.forEach(([lx, ly, lr], i) => {
       ctx.fillStyle = ["#24543a", "#2e6e4e", "#35705e", "#1e4d33"][i % 4];
       ctx.beginPath(); ctx.ellipse(lx, ly, lr, lr * 0.8, 0, 0, 7); ctx.fill();
-      ctx.strokeStyle = "rgba(10,34,20,0.85)"; ctx.lineWidth = 6.5; ctx.stroke();
+      ctx.strokeStyle = "rgba(4,20,11,0.97)"; ctx.lineWidth = 7.6; ctx.stroke();
     });
     ctx.fillStyle = "rgba(156,203,98,0.75)";
     ctx.beginPath(); ctx.ellipse(-22, -146, 30, 16, -0.35, 0, 7); ctx.fill();
     ctx.beginPath(); ctx.ellipse(24, -122, 22, 12, 0.3, 0, 7); ctx.fill();
-    // shaded under-crown crescents + leaf clusters: depth inside
-    // the silhouette so crowns read grown, not stamped
     ctx.strokeStyle = "rgba(10,34,20,0.65)"; ctx.lineWidth = 6; ctx.lineCap = "round";
     ctx.beginPath(); ctx.ellipse(-30, -92, 34, 20, 0, 0.25, Math.PI - 0.4); ctx.stroke();
     ctx.beginPath(); ctx.ellipse(34, -98, 36, 21, 0, 0.3, Math.PI - 0.3); ctx.stroke();
@@ -729,14 +720,14 @@ function drawRiver(ctx, view, time) {
   const r = rng(2468);
   for (let i = 0; i < 7; i++) {
     const x = 60 + r() * 380, y = 905 + i * 17 + Math.sin(time * 1.3 + i) * 3;
-    ell(ctx, view, x, y, 52 + r() * 60, 6.5, -0.05, "#ffe2a0", 0.55);
+    ell(ctx, view, x, y, 52 + r() * 60, 7.5, -0.05, "#ffe9b0", 0.85);
   }
   for (let i = 0; i < 5; i++) {
-    ell(ctx, view, 90 + r() * 460, 920 + r() * 90, 40 + r() * 46, 5,
-        0, "#eaf7f7", 0.6);
+    ell(ctx, view, 90 + r() * 460, 920 + r() * 90, 40 + r() * 46, 6,
+        0, "#f2fbfb", 0.85);
   }
   // stony bank + reed clusters where water meets earth
-  ctx.strokeStyle = "#e2d3ac"; ctx.lineWidth = 8 * view.scale; ctx.lineCap = "round";
+  ctx.strokeStyle = "#f0e0b8"; ctx.lineWidth = 10 * view.scale; ctx.lineCap = "round";
   curve(ctx, view, [[-60, 900], [170, 845], [420, 885], [640, 965]]); ctx.stroke();
   [[120, 872], [300, 862], [500, 905]].forEach(([x, y], ci) => {
     const p = view.toScreen(x, y), u = view.scale;
@@ -755,8 +746,6 @@ function drawRiver(ctx, view, time) {
 
 // ---------- foreground framing (screen space) ----------
 function drawForeground(ctx, state) {
-  // big tree at the left edge, canopy clear of the checklist:
-  // the crossing is seen from inside the place, not above a board
   ctx.save();
   ctx.fillStyle = "#3a2a1c";
   ctx.beginPath();
@@ -774,7 +763,7 @@ function drawForeground(ctx, state) {
   lobes.forEach(([x, y, rx, ry], i) => {
     ctx.fillStyle = ["#173d26", "#1e4d33", "#24543a", "#1c4630", "#2e6e4e"][i];
     ctx.beginPath(); ctx.ellipse(x, y, rx, ry, -0.12, 0, 7); ctx.fill();
-    ctx.strokeStyle = "rgba(8,30,18,0.9)"; ctx.lineWidth = 6; ctx.stroke();
+    ctx.strokeStyle = "rgba(4,20,11,0.98)"; ctx.lineWidth = 7.6; ctx.stroke();
   });
   ctx.fillStyle = "rgba(126,184,92,0.55)";
   ctx.beginPath(); ctx.ellipse(84, 292, 52, 22, -0.25, 0, 7); ctx.fill();
@@ -790,7 +779,7 @@ function drawForeground(ctx, state) {
     const x = -10 + fg() * 215, y = 262 + fg() * 190, s = 24 + fg() * 32;
     ctx.fillStyle = ["#173d26", "#24543a", "#2e6e4e", "#35705e"][Math.floor(fg() * 4)];
     ctx.beginPath(); ctx.ellipse(x, y, s, s * 0.66, fg() * 0.6 - 0.3, 0, 7); ctx.fill();
-    ctx.strokeStyle = "rgba(8,30,18,0.6)"; ctx.lineWidth = 3; ctx.stroke();
+    ctx.strokeStyle = "rgba(5,22,13,0.85)"; ctx.lineWidth = 4.4; ctx.stroke();
     if (i % 3 === 0) {
       ctx.fillStyle = "rgba(150,214,110,0.6)";
       ctx.beginPath(); ctx.ellipse(x - s * 0.3, y - s * 0.34, s * 0.5, s * 0.28, -0.3, 0, 7); ctx.fill();
@@ -801,8 +790,8 @@ function drawForeground(ctx, state) {
   ctx.quadraticCurveTo(38, 620, 44, 470); ctx.stroke();
   // grassy bottom corners + a foreground rock, low and quiet
   const grass = (x0, flip) => {
-    ctx.strokeStyle = "#1e4d33"; ctx.lineCap = "round";
-    for (let i = 0; i < 9; i++) {
+    ctx.strokeStyle = "#123a24"; ctx.lineCap = "round";
+    for (let i = 0; i < 11; i++) {
       const x = x0 + flip * i * 17, h = 44 + ((i * 37) % 46);
       ctx.lineWidth = 8 - (i % 3);
       ctx.beginPath(); ctx.moveTo(x, 802);
@@ -819,6 +808,12 @@ function drawForeground(ctx, state) {
   ctx.beginPath();
   ctx.moveTo(1172, 742); ctx.lineTo(1236, 730); ctx.lineTo(1252, 758);
   ctx.lineTo(1196, 766); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = "rgba(40,34,26,0.9)"; ctx.lineWidth = 5; ctx.lineJoin = "round";
+  ctx.beginPath();
+  ctx.moveTo(1136, 800); ctx.lineTo(1172, 742); ctx.lineTo(1236, 730); ctx.lineTo(1280, 762);
+  ctx.stroke();
+  ctx.lineWidth = 3.6;
+  line(ctx, 1172, 742, 1196, 766); line(ctx, 1236, 730, 1252, 758);
   ctx.restore();
   void state;
 }
@@ -851,11 +846,11 @@ export function drawWorld(ctx, state, view) {
   drawRiver(ctx, view, state.time);
   // warm light wash low-left, cool shade high-right: depth by value
   const wg = ctx.createRadialGradient(180, 640, 60, 180, 640, 760);
-  wg.addColorStop(0, "rgba(255,202,120,0.40)");
+  wg.addColorStop(0, "rgba(255,206,128,0.42)");
   wg.addColorStop(1, "rgba(255,196,110,0)");
   ctx.fillStyle = wg; ctx.fillRect(0, 0, 1280, 800);
   const cg = ctx.createRadialGradient(1180, 180, 60, 1180, 180, 720);
-  cg.addColorStop(0, "rgba(70,80,140,0.16)");
+  cg.addColorStop(0, "rgba(70,80,140,0.09)");
   cg.addColorStop(1, "rgba(70,80,140,0)");
   ctx.fillStyle = cg; ctx.fillRect(0, 0, 1280, 800);
   ctx.restore();

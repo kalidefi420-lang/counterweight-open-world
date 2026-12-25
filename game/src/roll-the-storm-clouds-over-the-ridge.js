@@ -1,6 +1,4 @@
 // Storm clouds roll over the summit ridge as the clock falls:
-// calm cream puffs on the cover, dark bellied banks and slanting
-// rain on the summit proof. Clouds stay in the sky plane so the
 // terraces keep their breathing room.
 import { rng, line } from "./paint-the-diagonal-tea-terraces.js";
 
@@ -10,12 +8,14 @@ export function cloudCover(storm) {
 
 function cloud(ctx, x, y, s, dark) {
   // CALM flat cloud: three solid lobes, cream over pink (slate
-  // over violet in storm), flat belly, no per-lobe ring strokes.
   const top = dark ? "#6a6e8c" : "#f7e3c0";
   const mid = dark ? "#545a76" : "#f0c8a8";
-  const belly = dark ? "#343a52" : "#d99a7a";
+  const belly = dark ? "#2c324a" : "#c98a68";
   ctx.fillStyle = belly;
   ctx.beginPath(); ctx.ellipse(x, y + 20 * s, 86 * s, 20 * s, 0, 0, 7); ctx.fill();
+  ctx.strokeStyle = dark ? "rgba(14,18,34,0.90)" : "rgba(118,70,46,0.88)";
+  ctx.lineWidth = 5.4;
+  ctx.beginPath(); ctx.ellipse(x, y + 20 * s, 86 * s, 20 * s, 0, 0.12, Math.PI - 0.12); ctx.stroke();
   ctx.fillStyle = mid;
   ctx.beginPath(); ctx.ellipse(x - 42 * s, y + 8 * s, 48 * s, 26 * s, 0, 0, 7); ctx.fill();
   ctx.beginPath(); ctx.ellipse(x + 46 * s, y + 8 * s, 50 * s, 27 * s, 0, 0, 7); ctx.fill();
@@ -23,8 +23,8 @@ function cloud(ctx, x, y, s, dark) {
   ctx.beginPath(); ctx.ellipse(x, y - 8 * s, 62 * s, 34 * s, 0, 0, 7); ctx.fill();
   ctx.beginPath(); ctx.ellipse(x - 18 * s, y - 24 * s, 38 * s, 24 * s, 0, 0, 7); ctx.fill();
   // lobe shading arcs so clouds carry illustration detail
-  ctx.strokeStyle = dark ? "rgba(24,28,48,0.6)" : "rgba(166,110,76,0.45)";
-  ctx.lineWidth = 4;
+  ctx.strokeStyle = dark ? "rgba(14,18,34,0.88)" : "rgba(126,76,50,0.84)";
+  ctx.lineWidth = 5.8;
   ctx.beginPath(); ctx.ellipse(x - 42 * s, y + 8 * s, 48 * s, 26 * s, 0, 0.2, Math.PI - 0.2); ctx.stroke();
   ctx.beginPath(); ctx.ellipse(x + 46 * s, y + 8 * s, 50 * s, 27 * s, 0, 0.2, Math.PI - 0.2); ctx.stroke();
   ctx.beginPath(); ctx.ellipse(x, y - 8 * s, 62 * s, 34 * s, 0, 0.35, Math.PI - 0.35); ctx.stroke();
@@ -42,7 +42,6 @@ export function drawClouds(ctx, state, view) {
   ctx.save();
   if (dark) {
     // storm-light veils across the dark sky: violet, teal and
-    // russet glows behind the cloud banks
     const veilCols = ["#6a5a8c", "#2a6a72", "#8a5a44", "#4a5a8c", "#7d6c7a"];
     for (let i = 0; i < 5; i++) {
       ctx.save();
@@ -63,7 +62,6 @@ export function drawClouds(ctx, state, view) {
     cloud(ctx, x, y, (dark ? 0.82 : 0.68) + r() * 0.30, dark);
   }
   // two lower banks over the left sky only, clear of the ghost
-  // cart, atlas board and banner on the right
   ctx.globalAlpha = dark ? 0.92 : 0.90;
   const banks = dark
     ? [[120, 200, 0.58], [430, 182, 0.50]]
