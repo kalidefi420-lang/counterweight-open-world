@@ -48,42 +48,32 @@ export function drawRouteBetween(ctx, state, a, b) {
   const sag = 14 + sagPx(state.cart.kg) * 0.9;
   ctx.save();
   ctx.lineCap = "round";
-  ctx.strokeStyle = "rgba(240,178,92,0.40)";   // soft route glow
-  ctx.lineWidth = 34;
+  ctx.strokeStyle = "rgba(240,178,92,0.34)";   // soft route glow
+  ctx.lineWidth = 30;
   sagCurve(ctx, a, b, sag);
   ctx.strokeStyle = "#241a10";                  // the cable itself
-  ctx.lineWidth = 10;
+  ctx.lineWidth = 11;
   sagCurve(ctx, a, b, sag);
   ctx.strokeStyle = "#fff6e0";                  // cream dashes
   ctx.lineWidth = 5;
   ctx.setLineDash([20, 15]);
   sagCurve(ctx, a, b, sag);
   ctx.setLineDash([]);
-  // big painted chevrons marching up-cable toward the ghost:
-  // the rise direction, integrated in the route band itself
-  const dir = Math.sign(b.x - a.x) || 1;
-  const slope = Math.atan2(b.y - a.y, Math.abs(b.x - a.x));
-  for (let i = 1; i <= 3; i++) {
-    const t = i / 4;
-    const x = a.x + (b.x - a.x) * t;
-    const y = a.y + (b.y - a.y) * t + Math.sin(t * Math.PI) * sag * 0.92;
-    ctx.save();
-    ctx.translate(x, y - 34);
-    ctx.scale(dir, 1); ctx.rotate(slope);
-    ctx.beginPath();
-    ctx.moveTo(-20, -21); ctx.lineTo(24, 0); ctx.lineTo(-20, 21); ctx.lineTo(-5, 0);
-    ctx.closePath();
-    ctx.fillStyle = "#e07b24"; ctx.fill();
-    ctx.strokeStyle = "#fff6e0"; ctx.lineWidth = 5; ctx.lineJoin = "round"; ctx.stroke();
-    ctx.restore();
-  }
+  // No diagram chevrons: the cable itself, pulley to pulley,
+  // is the route. Direction is read from the machines: hero
+  // cart low with the runner braced, counter-cart waiting on
+  // its station platform at the far pulley.
   // pulley rings at both anchors: cable visibly ATTACHED to
   // hero cart pulley and ghost cart pulley, not floating
   [a, b].forEach((p) => {
-    ctx.beginPath(); ctx.arc(p.x, p.y, 17, 0, 7);
+    ctx.fillStyle = "#6e4a2a"; // timber seat under the pulley
+    ctx.fillRect(p.x - 25, p.y - 11, 50, 22);
+    ctx.strokeStyle = "rgba(46,32,18,0.9)"; ctx.lineWidth = 3;
+    ctx.strokeRect(p.x - 25, p.y - 11, 50, 22);
+    ctx.beginPath(); ctx.arc(p.x, p.y, 21, 0, 7);
     ctx.fillStyle = "#3c3f45"; ctx.fill();
-    ctx.strokeStyle = "#fff6e0"; ctx.lineWidth = 5; ctx.stroke();
-    ctx.beginPath(); ctx.arc(p.x, p.y, 6, 0, 7);
+    ctx.strokeStyle = "#fff6e0"; ctx.lineWidth = 6; ctx.stroke();
+    ctx.beginPath(); ctx.arc(p.x, p.y, 7.5, 0, 7);
     ctx.fillStyle = "#f6c65c"; ctx.fill();
   });
   ctx.restore();

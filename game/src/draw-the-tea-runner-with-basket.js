@@ -13,13 +13,14 @@ export function runnerBBox(x, feetY, height) {
 }
 
 export function drawRunner(ctx, x, feetY, height, opts = {}) {
-  const { face = 1, pose = "brace", walk = 0, tag = true, ghost = false } = opts;
+  const { face = 1, pose = "brace", walk = 0, tag = true, ghost = false, lean = 0 } = opts;
   const u = height / 175;
   shadow(ctx, x + 6 * u, feetY + 4 * u, 66 * u, 13 * u);
   ctx.save();
   if (ghost) ctx.globalAlpha = 0.66;
   ctx.translate(x, feetY);
   ctx.scale(face * u, u);
+  if (lean) ctx.rotate(lean); // body weight into the haul
   const sw = pose === "walk" ? Math.sin(walk) * 18 : 0;
   const limb = (pts, w, col) => {
     ctx.strokeStyle = col; ctx.lineCap = "round"; ctx.lineJoin = "round";

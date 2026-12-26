@@ -54,8 +54,8 @@ export function drawCart(ctx, x, deckY, width, opts = {}) {
     // the counter-cart sits at a real place. No panel fill.
     const py = deckY + 56 * u;
     ctx.save();
-    ctx.fillStyle = "rgba(20,34,24,0.40)";
-    ctx.beginPath(); ctx.ellipse(x, py + 40 * u, width * 0.55, 13 * u, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = "rgba(20,34,24,0.50)";
+    ctx.beginPath(); ctx.ellipse(x, py + 40 * u, width * 0.60, 16 * u, 0, 0, 7); ctx.fill();
     ctx.fillStyle = "#7d6f5a";
     ctx.beginPath();
     ctx.moveTo(x - width * 0.53, py + 36 * u);
@@ -75,7 +75,7 @@ export function drawCart(ctx, x, deckY, width, opts = {}) {
     ctx.restore();
   }
   ctx.save();
-  if (ghost) ctx.globalAlpha = 0.84; // next-state preview, readable
+  if (ghost) ctx.globalAlpha = 0.95; // clearer counter-cart, still pale
   ctx.translate(x, deckY);
   ctx.scale(u, u);
   const body = ghost ? "#c9b18a" : "#7a4a28";
@@ -83,16 +83,22 @@ export function drawCart(ctx, x, deckY, width, opts = {}) {
   // hanger arms up to the cable + pulley wheels riding it
   if (cableY != null) {
     const top = (cableY - deckY) / u;
-    ctx.strokeStyle = bodyDark; ctx.lineWidth = 11; ctx.lineCap = "round";
+    ctx.strokeStyle = bodyDark; ctx.lineWidth = ghost ? 13 : 11; ctx.lineCap = "round";
     line(ctx, -118, -18, -118, top + 14);
     line(ctx, 118, -18, 118, top + 14);
-    ctx.lineWidth = 8;
+    ctx.lineWidth = ghost ? 10 : 8;
     line(ctx, -118, top + 14, 118, top + 14);
     [-118, 118].forEach((hx) => {
+      if (ghost) { // timber seat the pulley rides in
+        ctx.fillStyle = "#6e4a2a";
+        ctx.fillRect(hx - 23, top - 9, 46, 30);
+        ctx.strokeStyle = "rgba(34,56,94,0.95)"; ctx.lineWidth = 3.5;
+        ctx.strokeRect(hx - 23, top - 9, 46, 30);
+      }
       ctx.fillStyle = ghost ? "#2e4266" : "#3c3f45";
-      ctx.beginPath(); ctx.arc(hx, top + 6, 14, 0, 7); ctx.fill();
+      ctx.beginPath(); ctx.arc(hx, top + 6, ghost ? 18 : 14, 0, 7); ctx.fill();
       ctx.fillStyle = ghost ? "#dfe9f5" : "#c8b280";
-      ctx.beginPath(); ctx.arc(hx, top + 6, 5, 0, 7); ctx.fill();
+      ctx.beginPath(); ctx.arc(hx, top + 6, ghost ? 7 : 5, 0, 7); ctx.fill();
     });
   }
   // deck frame + side rails
@@ -170,11 +176,10 @@ export function drawCart(ctx, x, deckY, width, opts = {}) {
     ctx.fillRect(96, 8, 34, 13);
   }
   if (ghost) {
-    // Thick dashed navy outline TRACING the silhouette:
-    // chest stack, tank and deck as one machine outline,
-    // open sky/terrace visible around and above it.
+    // Solid navy outline tracing the silhouette: chest stack,
+    // tank and deck as one real machine on its platform.
     ctx.strokeStyle = "rgba(34,56,94,0.95)"; ctx.lineWidth = 7.5;
-    ctx.setLineDash([22, 14]); ctx.lineCap = "round"; ctx.lineJoin = "round";
+    ctx.lineCap = "round"; ctx.lineJoin = "round";
     const chestTop = pictured > 3 ? -138 : -84;
     ctx.beginPath();
     ctx.moveTo(-172, 56);
@@ -192,27 +197,21 @@ export function drawCart(ctx, x, deckY, width, opts = {}) {
     ctx.closePath();
     ctx.stroke();
     ctx.setLineDash([]);
-    // LARGE translucent drop arrow beside the hanger, halo
-    // under navy: this machine drops to its station ring as
-    // yours rises — causality readable masked at 256px
-    ctx.lineCap = "round";
-    ctx.strokeStyle = "rgba(255,246,224,0.85)"; ctx.lineWidth = 21;
-    line(ctx, -208, -176, -208, -64);
-    ctx.strokeStyle = "rgba(34,56,94,0.88)"; ctx.lineWidth = 13;
-    line(ctx, -208, -176, -208, -64);
-    ctx.fillStyle = "rgba(255,246,224,0.9)";
-    ctx.beginPath();
-    ctx.moveTo(-208, -26); ctx.lineTo(-238, -74); ctx.lineTo(-178, -74);
-    ctx.closePath(); ctx.fill();
-    ctx.fillStyle = "rgba(34,56,94,0.92)";
-    ctx.beginPath();
-    ctx.moveTo(-208, -36); ctx.lineTo(-230, -72); ctx.lineTo(-186, -72);
-    ctx.closePath(); ctx.fill();
-    // ghost copies above: where it was a breath ago (falling)
-    ctx.strokeStyle = "rgba(34,56,94,0.40)"; ctx.lineWidth = 9;
-    line(ctx, -208, -226, -208, -196);
-    ctx.strokeStyle = "rgba(34,56,94,0.20)";
-    line(ctx, -208, -262, -208, -240);
+    // Natural hanging rope: from the cable crossbar down to a
+    // coil on the deck — the counter-cart hangs on the same
+    // cable the hero winches, no diagram arrow needed.
+    if (cableY != null) {
+      const top = (cableY - deckY) / u;
+      ctx.strokeStyle = "#5f4128"; ctx.lineWidth = 9.5; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(0, top + 14);
+      ctx.quadraticCurveTo(10, (top - 60) / 2, -6, -66); ctx.stroke();
+      ctx.strokeStyle = "rgba(255,230,190,0.85)"; ctx.lineWidth = 3.6;
+      ctx.beginPath(); ctx.moveTo(-3, top + 14);
+      ctx.quadraticCurveTo(7, (top - 60) / 2, -9, -66); ctx.stroke();
+      ctx.strokeStyle = "#8a5a34"; ctx.lineWidth = 7;
+      ctx.beginPath(); ctx.ellipse(-6, -58, 32, 12, 0, 0, 7); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(-6, -58, 19, 7, 0, 0, 7); ctx.stroke();
+    }
   }
   ctx.restore();
 }
